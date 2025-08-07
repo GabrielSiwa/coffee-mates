@@ -103,17 +103,29 @@ export default function TeamSection() {
           <AnimateOnScroll animation="fadeIn">
             {/* Logo Container */}
             <div className="mb-8">
-              <div className="w-48 h-48 mx-auto rounded-2xl bg-gray-800 border border-gray-700 flex items-center justify-center">
+              <div className="w-48 h-48 mx-auto rounded-full overflow-hidden bg-gray-800 border border-gray-700 flex items-center justify-center">
                 <Image
                   src="/images/coffee_shop_logo.png"
                   alt="Coffee Mates Logo"
                   width={192}
                   height={192}
+                  className="object-cover w-full h-full"
                 />
               </div>
             </div>
+            <div>
+              <p>
+                Visit the website{" "}
+                <a
+                  href="https://integrum-pots-cbeugbc6ewafd4gp.canadacentral-01.azurewebsites.net/"
+                  className="text-blue-400 underline"
+                >
+                  Click Here!
+                </a>
+              </p>
+            </div>
 
-            <div className="inline-flex items-center gap-2 bg-navy text-white px-4 py-2 rounded-full text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 text-white px-4 py-2 text-sm font-medium mb-2">
               Meet the Coffee Mates
             </div>
             <h2 className="text-4xl font-bold text-gray-200 mb-6">
