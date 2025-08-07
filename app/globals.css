@@ -1,8 +1,57 @@
 @import "tailwindcss";
 
 :root {
+  /* Base Colors */
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Pharmacy Brand Colors - Deep Navy Blue Primary */
+  --color-primary-50: #f0f6ff;
+  --color-primary-100: #e0ecff;
+  --color-primary-200: #c7d8ff;
+  --color-primary-300: #a4bcff;
+  --color-primary-400: #8199ff;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e3a8a;
+  --color-primary-900: #1e3a5f;
+  --color-primary-950: #162544;
+
+  /* Orange Accent Colors */
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+  --color-accent-900: #7c2d12;
+
+  /* Status Colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Professional Gradients */
+  --gradient-primary: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%);
+  --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  --gradient-hero: linear-gradient(
+    135deg,
+    #1e3a5f 0%,
+    #3b82f6 50%,
+    #f59e0b 100%
+  );
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+
+  /* Professional Shadows */
+  --shadow-glow: 0 0 30px rgba(30, 58, 95, 0.3);
+  --shadow-card: 0 10px 30px -10px rgba(30, 58, 95, 0.1);
+  --shadow-hover: 0 20px 40px -15px rgba(30, 58, 95, 0.15);
+  --shadow-orange: 0 10px 30px -10px rgba(245, 158, 11, 0.2);
 }
 
 @theme inline {
@@ -17,6 +66,244 @@
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
+/* Component Classes */
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 focus:ring-4 focus:ring-orange-300;
+  }
+
+  .btn-secondary {
+    @apply bg-white dark:bg-gray-800 border-2 border-blue-800 dark:border-blue-600 text-blue-900 dark:text-blue-300 font-semibold py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:border-orange-500 focus:ring-4 focus:ring-blue-200;
+  }
+
+  .card-primary {
+    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 backdrop-blur-sm;
+  }
+
+  .card-glass {
+    @apply backdrop-blur-md bg-white/80 dark:bg-gray-800/80 border border-blue-100/30 dark:border-blue-700/30 rounded-2xl shadow-xl;
+  }
+
+  .card-navy {
+    @apply bg-gradient-to-br from-blue-900 to-blue-800 text-white rounded-2xl shadow-xl border border-blue-700;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-900 to-orange-500 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-orange {
+    @apply bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent;
+  }
+
+  /* Simple Professional Color Scheme */
+  .bg-navy {
+    background-color: #1e3a5f;
+  }
+
+  .text-navy {
+    color: #1e3a5f;
+  }
+
+  .bg-orange {
+    background-color: #f59e0b;
+  }
+
+  .text-orange {
+    color: #f59e0b;
+  }
+
+  .bg-blue {
+    background-color: #3b82f6;
+  }
+
+  .text-blue {
+    color: #3b82f6;
+  }
+
+  .bg-green {
+    background-color: #10b981;
+  }
+
+  .text-green {
+    color: #10b981;
+  }
+
+  /* Simple opacity variants */
+  .bg-orange\/20 {
+    background-color: rgba(245, 158, 11, 0.2);
+  }
+
+  .bg-blue\/20 {
+    background-color: rgba(59, 130, 246, 0.2);
+  }
+
+  .bg-green\/20 {
+    background-color: rgba(16, 185, 129, 0.2);
+  }
+
+  /* Hover variants */
+  .bg-orange\/90 {
+    background-color: rgba(245, 158, 11, 0.9);
+  }
+
+  .hover\:bg-orange\/90:hover {
+    background-color: rgba(245, 158, 11, 0.9);
+  }
+
+  /* Navy variants */
+  .bg-navy\/10 {
+    background-color: rgba(30, 58, 95, 0.1);
+  }
+
+  .bg-navy\/20 {
+    background-color: rgba(30, 58, 95, 0.2);
+  }
+
+  .bg-navy\/50 {
+    background-color: rgba(30, 58, 95, 0.5);
+  }
+
+  .bg-navy\/90 {
+    background-color: rgba(30, 58, 95, 0.9);
+  }
+
+  .ring-navy\/50 {
+    --tw-ring-color: rgba(30, 58, 95, 0.5);
+  }
+
+  /* Integrum Brand Colors */
+  .bg-integrum-navy {
+    background-color: #2c5f7d;
+  }
+
+  .text-integrum-navy {
+    color: #2c5f7d;
+  }
+
+  .bg-integrum-teal {
+    background-color: #4a9db8;
+  }
+
+  .text-integrum-teal {
+    color: #4a9db8;
+  }
+
+  .bg-integrum-green {
+    background-color: #7cb342;
+  }
+
+  .text-integrum-green {
+    color: #7cb342;
+  }
+
+  .bg-integrum-light {
+    background-color: #8fa8b5;
+  }
+
+  .text-integrum-light {
+    color: #8fa8b5;
+  }
+
+  /* Integrum opacity variants */
+  .bg-integrum-navy\/10 {
+    background-color: rgb(44 95 125 / 0.1);
+  }
+
+  .bg-integrum-navy\/20 {
+    background-color: rgb(44 95 125 / 0.2);
+  }
+
+  .bg-integrum-teal\/10 {
+    background-color: rgb(74 157 184 / 0.1);
+  }
+
+  .bg-integrum-teal\/20 {
+    background-color: rgb(74 157 184 / 0.2);
+  }
+
+  .bg-integrum-green\/10 {
+    background-color: rgb(124 179 66 / 0.1);
+  }
+
+  .bg-integrum-green\/20 {
+    background-color: rgb(124 179 66 / 0.2);
+  }
+
+  /* Focus rings */
+  .focus\:ring-integrum-navy:focus {
+    --tw-ring-color: #2c5f7d;
+  }
+
+  .focus\:ring-integrum-teal:focus {
+    --tw-ring-color: #4a9db8;
+  }
+
+  .section-padding {
+    @apply py-20 px-6;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .icon-wrapper {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110;
+  }
+
+  .badge-orange {
+    @apply inline-flex items-center gap-2 bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 px-4 py-2 rounded-full text-sm font-medium;
+  }
+
+  .badge-blue {
+    @apply inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-full text-sm font-medium;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: var(--shadow-glow);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(59, 130, 246, 0.6);
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
 }
 
 body {
