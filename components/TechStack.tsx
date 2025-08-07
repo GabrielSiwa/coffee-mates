@@ -123,8 +123,8 @@ export default function TechStackSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <AnimateOnScroll animation="fadeIn">
-            <div className="inline-flex items-center gap-2 bg-blue/20 text-blue px-4 py-2 rounded-full text-sm font-medium mb-4">
-              <Code className="w-4 h-4" />
+            <div className="inline-flex items-center gap-2 bg-blue text-white px-6 py-3 rounded-full text-md font-semibold mb-4 shadow-lg">
+              <Code size={32} />
               Technology Stack
             </div>
           </AnimateOnScroll>

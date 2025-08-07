@@ -11,6 +11,7 @@ import {
   CheckCircle,
   TrendingUp,
   Zap,
+  FlaskConical,
   ArrowRight,
   Play,
 } from "lucide-react";
@@ -148,17 +149,19 @@ export default function SolutionSection() {
     <section className="section-padding bg-[#03203d] text-white" id="solution">
       <div className="container-max">
         {/* Section Header */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-16">
           <AnimateOnScroll animation="fadeIn">
-            <div className="inline-flex items-center gap-2 bg-blue text-white px-6 py-3 rounded-full text-sm font-semibold mb-8 shadow-lg">
-              <Zap size={18} />
+            <div className="inline-flex items-center gap-2 bg-orange text-white px-6 py-3 rounded-full text-md font-semibold mb-8 shadow-lg">
+              <FlaskConical size={32} />
               Our Solution
             </div>
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="slideUp" delay={0.1}>
-            <h2 className="text-5xl md:text-6xl font-bold mb-8 text-white leading-tight">
-              <span className="text-orange">From Fax to Fast:</span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-white leading-tight">
+              <span className="text-red-500">From fax</span>
+              <span className="text-orange mx-3">to</span>
+              <span className="text-green-400">fast</span>
               <br />
               Modern Compounding Operations
             </h2>
@@ -253,11 +256,11 @@ export default function SolutionSection() {
           ))}
         </motion.div>
 
-        {/* Enhanced Proven Results Section */}
+        {/* Enhanced Testing Results Section
         <AnimateOnScroll animation="slideUp" delay={0.4}>
           <div className="text-center mb-16">
             <h3 className="text-4xl font-bold text-white mb-4">
-              <span className="text-orange">Proven</span> Results
+              <span className="text-orange">Testing</span> Results
             </h3>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
               Measurable improvements that transform compounding operations
@@ -319,7 +322,7 @@ export default function SolutionSection() {
         </AnimateOnScroll>
 
         {/* Enhanced Call to Action */}
-        <AnimateOnScroll animation="slideUp" delay={0.6}>
+        {/* <AnimateOnScroll animation="slideUp" delay={0.6}>
           <motion.div
             className="text-center bg-gradient-to-r from-orange to-blue rounded-3xl p-12 shadow-2xl"
             whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
@@ -344,7 +347,7 @@ export default function SolutionSection() {
               <ArrowRight className="w-5 h-5" />
             </motion.button>
           </motion.div>
-        </AnimateOnScroll>
+        </AnimateOnScroll> */}
       </div>
     </section>
   );

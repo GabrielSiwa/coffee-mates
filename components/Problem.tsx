@@ -49,8 +49,8 @@ export default function ProblemSection() {
         {/* Section Header */}
         <div className="text-center mb-8">
           <AnimateOnScroll animation="fadeIn">
-            <div className="inline-flex items-center gap-2 bg-red-900/30 text-red-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
-              <AlertTriangle className="w-4 h-4" />
+            <div className="inline-flex items-center gap-2 bg-red-900/80 text-red-400 px-6 py-3 rounded-full text-lg font-semibold mb-4">
+              <AlertTriangle size={32} />
               The Challenge
             </div>
           </AnimateOnScroll>

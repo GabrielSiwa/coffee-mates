@@ -33,8 +33,8 @@ export default function HeroSection() {
           {/* Left Content */}
           <div className="space-y-8">
             <AnimateOnScroll animation="fadeIn">
-              <div className="inline-flex justify items-center gap-2 bg-orange px-4 py-2 rounded-full text-sm font-medium text-white">
-                <Zap size={16} />
+              <div className="inline-flex justify items-center gap-2 bg-orange px-4 py-2 rounded-full text-md font-medium text-white">
+                <Zap size={32} />
                 Revolutionary Pharmacy Solution
               </div>
             </AnimateOnScroll>
@@ -52,7 +52,7 @@ export default function HeroSection() {
                 <div className="text-2xl lg:text-3xl font-bold mb-4">
                   <span className="text-red-500">From fax</span>
                   <span className="text-orange mx-3">to</span>
-                  <span className="text-green-400">fast.</span>
+                  <span className="text-green-400">fast</span>
                 </div>
                 <p className="text-xl text-blue-700 dark:text-blue-300">
                   Pharmacy Orders in Real Time.

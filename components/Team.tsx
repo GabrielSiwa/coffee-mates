@@ -7,7 +7,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Code, Database, Shield, Users, BarChart3, Coffee } from "lucide-react";
 import AnimateOnScroll from "./AnimateOnScroll";
 import { CgInfinity } from "react-icons/cg";
-
+ 
 const teamMembers = [
   {
     name: "Alessandra Nicole Claur",
