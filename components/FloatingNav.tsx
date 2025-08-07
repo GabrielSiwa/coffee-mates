@@ -27,9 +27,9 @@ export default function FloatingNav() {
     <motion.nav
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      className="fixed top-6 left-1/2 transform -translate-x-1/2 z-40 bg-gray-900/90 backdrop-blur-md rounded-full shadow-lg border border-gray-800 px-6 py-3"
+      className="fixed left-1/2 transform -translate-x-1/2 z-40 bg-gray-900/90 backdrop-blur-md rounded-full shadow-lg border border-gray-800 px-6 py-3"
     >
-      <div className="flex items-center space-x-1">
+      <div className="flex items-center space-x0.05">
         {navItems.map((item) => (
           <button
             key={item.id}

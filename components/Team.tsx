@@ -7,7 +7,6 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Code, Database, Shield, Users, BarChart3, Coffee } from "lucide-react";
 import AnimateOnScroll from "./AnimateOnScroll";
 import { CgInfinity } from "react-icons/cg";
-import { profile } from "console";
 
 const teamMembers = [
   {
@@ -100,16 +99,16 @@ export default function TeamSection() {
     <section className="section-padding bg-[#03203d]" id="team">
       <div className="container-max">
         {/* Header */}
-        <div className="text-center mb-4 mt-8">
+        <div className="text-center mb-4 mt-4">
           <AnimateOnScroll animation="fadeIn">
             {/* Logo Container */}
             <div className="mb-8">
-              <div className="w-64 h-64 mx-auto rounded-2xl bg-gray-800 border border-gray-700 flex items-center justify-center">
+              <div className="w-48 h-48 mx-auto rounded-2xl bg-gray-800 border border-gray-700 flex items-center justify-center">
                 <Image
                   src="/images/coffee_shop_logo.png"
                   alt="Coffee Mates Logo"
-                  width={256}
-                  height={256}
+                  width={192}
+                  height={192}
                 />
               </div>
             </div>

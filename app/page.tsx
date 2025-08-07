@@ -1,6 +1,6 @@
 import TeamSection from "@/components/Team";
 import HeroSection from "@/components/Hero";
-import ProblemSection from "@/components/Problem-Enhanced";
+import ProblemSection from "@/components/Problem";
 import SolutionSection from "@/components/Solution";
 import UseCaseSection from "@/components/UseCase";
 import TechStackSection from "@/components/TechStack";

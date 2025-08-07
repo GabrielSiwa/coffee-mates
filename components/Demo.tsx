@@ -127,7 +127,7 @@ export default function DemoSection() {
           {/* Section Header */}
           <div className="text-center mb-16">
             <AnimateOnScroll animation="fadeIn">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-800 text-orange rounded-full text-sm font-medium mb-4">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-600 text-orange rounded-full text-sm font-medium mb-4">
                 <Eye size={16} />
                 Interactive Demo
               </div>
