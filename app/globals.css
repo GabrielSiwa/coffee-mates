@@ -61,13 +61,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 /* Component Classes */
 @layer components {
   .btn-primary {
@@ -242,9 +235,16 @@
   }
 
   .section-padding {
-    @apply py-10 px-6;
+    @apply py-10 px-6 border-b-1;
   }
 
+  .section-header {
+    @apply text-4xl inline-flex items-center gap-2 px-6 py-4 rounded-full font-bold text-white mb-4;
+  }
+
+  .section-subheader {
+    @apply text-3xl md:text-4xl font-semibold leading-tight mb-4;
+  }
   .container-max {
     @apply max-w-7xl mx-auto;
   }
