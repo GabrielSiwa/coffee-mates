@@ -151,14 +151,14 @@ export default function SolutionSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <AnimateOnScroll animation="fadeIn">
-            <div className="inline-flex items-center gap-2 bg-orange text-white px-6 py-3 rounded-full text-md font-semibold mb-8 shadow-lg">
+            <div className="inline-flex items-center gap-2 bg-orange text-white px-6 py-4 rounded-full text-3xl font-semibold mb-8 shadow-lg">
               <FlaskConical size={32} />
               Our Solution
             </div>
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="slideUp" delay={0.1}>
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-white leading-tight">
+            <h2 className="section-subheader">
               <span className="text-red-500">From fax</span>
               <span className="text-orange mx-3">to</span>
               <span className="text-green-400">fast</span>
@@ -168,7 +168,7 @@ export default function SolutionSection() {
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="slideUp" delay={0.2}>
-            <p className="text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed font-medium">
+            <p className="text-2xl text-gray-100 max-w-4xl mx-auto leading-relaxed font-medium">
               A digital-hosted platform that allows pharmacies to place, view,
               and track orders while allowing employees to update statuses
               throughout fulfillment.
@@ -223,7 +223,7 @@ export default function SolutionSection() {
                 </h3>
 
                 {/* Description with better readability */}
-                <p className="text-lg text-gray-300 mb-6 leading-relaxed flex-1">
+                <p className="text-lg text-gray-100 mb-6 leading-relaxed flex-1">
                   {solution.description}
                 </p>
 
@@ -262,7 +262,7 @@ export default function SolutionSection() {
             <h3 className="text-4xl font-bold text-white mb-4">
               <span className="text-orange">Testing</span> Results
             </h3>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-2xl mx-auto">
               Measurable improvements that transform compounding operations
             </p>
           </div>
@@ -313,7 +313,7 @@ export default function SolutionSection() {
                   {benefit.label}
                 </motion.div>
 
-                <div className="text-lg text-gray-300 font-semibold">
+                <div className="text-lg text-gray-100 font-semibold">
                   {benefit.desc}
                 </div>
               </motion.div>

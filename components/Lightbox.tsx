@@ -38,7 +38,7 @@ export default function Lightbox({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors z-10"
+          className="absolute top-4 right-4 text-white hover:text-gray-100 transition-colors z-10"
           aria-label="Close lightbox"
         >
           <X className="w-8 h-8" />
@@ -51,7 +51,7 @@ export default function Lightbox({
               e.stopPropagation();
               onPrevious();
             }}
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 transition-colors z-10"
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-100 transition-colors z-10"
             aria-label="Previous image"
           >
             <ChevronLeft className="w-8 h-8" />
@@ -65,7 +65,7 @@ export default function Lightbox({
               e.stopPropagation();
               onNext();
             }}
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300 transition-colors z-10"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-100 transition-colors z-10"
             aria-label="Next image"
           >
             <ChevronRight className="w-8 h-8" />
@@ -92,7 +92,7 @@ export default function Lightbox({
           <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-white p-4 text-center">
             <p className="text-lg font-medium">{currentImage.alt}</p>
             {images.length > 1 && (
-              <p className="text-sm text-gray-300 mt-1">
+              <p className="text-sm text-gray-100 mt-1">
                 {currentIndex + 1} of {images.length}
               </p>
             )}

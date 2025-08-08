@@ -4,12 +4,12 @@ export default function FooterSection() {
       <div className="max-w-3xl mx-auto">
         <h2 className="text-xl font-semibold mb-4">Acknowledgements</h2>
 
-        <p className="text-gray-700 dark:text-gray-300 mb-4">
+        <p className="text-gray-700 dark:text-gray-100 mb-4">
           We’d like to sincerely thank the following individuals and
           organizations for their support and guidance throughout the project:
         </p>
 
-        <ul className="text-gray-700 dark:text-gray-300 space-y-1">
+        <ul className="text-gray-700 dark:text-gray-100 space-y-1">
           <li>
             🎓 <strong>Medhi Shokrani</strong>
           </li>

@@ -49,21 +49,21 @@ export default function ProblemSection() {
         {/* Section Header */}
         <div className="text-center mb-8">
           <AnimateOnScroll animation="fadeIn">
-            <div className="inline-flex items-center gap-2 bg-red-900/80 text-red-400 px-6 py-3 rounded-full text-lg font-semibold mb-4">
+            <div className="section-header bg-red-900/80 text-red-400 s">
               <AlertTriangle size={32} />
               The Challenge
             </div>
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="slideUp" delay={0.1}>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            <h2 className="section-subheader">
               <span className="text-red-500">Outdated</span>{" "}
               <span className="text-white">Systems</span>
             </h2>
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="slideUp" delay={0.2}>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-2xl mx-auto">
               From historical communication to modern frustrations
             </p>
           </AnimateOnScroll>
@@ -146,7 +146,7 @@ export default function ProblemSection() {
                 <h3 className="text-xl font-bold text-white mb-2">
                   {problem.title}
                 </h3>
-                <p className="text-gray-300">{problem.desc}</p>
+                <p className="text-gray-100">{problem.desc}</p>
               </motion.div>
             </AnimateOnScroll>
           ))}
@@ -155,7 +155,7 @@ export default function ProblemSection() {
         {/* Call to Action */}
         <AnimateOnScroll animation="fadeIn" delay={1}>
           <div className="text-center">
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
               Manual communication via telephone and fax machines leads to
               delays, errors, and frustration.
               <span className="text-orange font-semibold">

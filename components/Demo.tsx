@@ -122,16 +122,16 @@ export default function DemoSection() {
 
   return (
     <>
-      <section className="py-20 px-6 bg-[#03203d]" id="demo">
+      <section className="section-padding bg-[#03203d]" id="demo">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16">
             <AnimateOnScroll animation="fadeIn">
-              <div className="inline-flex items-center gap-2 px-6 py-3 bg-orange-600 text-orange-200 rounded-full text-md font-semibold mb-4">
+              <div className="section-header bg-orange-700">
                 <Eye size={32} />
                 Interactive Demo
               </div>
-              <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+              <h2 className="section-subheader font-bold text-white">
                 See <span className="text-orange">POTS</span> in Action
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">

@@ -8,7 +8,7 @@ export default function UseCaseSection() {
           Use Case Diagram
         </h2>
 
-        <p className="text-lg text-gray-300 mb-8">
+        <p className="text-lg text-gray-100 mb-8">
           This diagram outlines how pharmacies and employees interact with the
           order tracking system.
         </p>

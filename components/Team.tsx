@@ -7,7 +7,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Code, Database, Shield, Users, BarChart3, Coffee } from "lucide-react";
 import AnimateOnScroll from "./AnimateOnScroll";
 import { CgInfinity } from "react-icons/cg";
- 
+
 const teamMembers = [
   {
     name: "Alessandra Nicole Claur",
@@ -99,7 +99,7 @@ export default function TeamSection() {
     <section className="section-padding bg-[#03203d]" id="team">
       <div className="container-max">
         {/* Header */}
-        <div className="text-center mb-4 mt-4">
+        <div className="text-center mb-4 mt-4 md:mt-8">
           <AnimateOnScroll animation="fadeIn">
             {/* Logo Container */}
             <div className="mb-8">
@@ -113,25 +113,23 @@ export default function TeamSection() {
                 />
               </div>
             </div>
-            <div>
-              <p>
+            <div className="mb-4">
+              <p className="text-gray-100">
                 Visit the website{" "}
                 <a
                   href="https://integrum-pots-cbeugbc6ewafd4gp.canadacentral-01.azurewebsites.net/"
-                  className="text-blue-400 underline"
+                  className="text-blue-400 underline hover:text-blue-300 transition-colors"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   Click Here!
                 </a>
               </p>
             </div>
-
-            <div className="inline-flex items-center gap-2 text-white px-4 py-2 text-sm font-medium mb-2">
-              Meet the Coffee Mates
-            </div>
-            <h2 className="text-4xl font-bold text-gray-200 mb-6">
+            <h2 className="text-4xl font-bold text-white mb-6">
               The Team Behind <span className="text-orange">POTS</span>
             </h2>
-            <p className="text-xl text-gray-500 dark:text-gray-400 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto">
               A dedicated group of software developer students passionate about
               revolutionizing pharmacy operations through innovative technology
               solutions.
@@ -148,13 +146,13 @@ export default function TeamSection() {
               delay={index * 0.1}
             >
               <motion.div
-                className="card-hover p-6 text-center h-full"
+                className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 text-center h-full hover:shadow-2xl transition-all duration-300"
                 whileHover={{ y: -8 }}
                 transition={{ duration: 0.3 }}
               >
                 {/* Profile Image */}
                 <div className="relative mb-6">
-                  <div className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700">
+                  <div className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-gray-700">
                     {imageErrors.has(member.name) ? (
                       <div
                         className={`w-full h-full ${member.color} flex items-center justify-center text-white font-bold text-lg`}
@@ -165,8 +163,8 @@ export default function TeamSection() {
                       <Image
                         src={`/images/${member.profile}`}
                         alt={member.name}
-                        width={128}
-                        height={128}
+                        width={96}
+                        height={96}
                         className="w-full h-full object-cover"
                         onError={() => handleImageError(member.name)}
                       />
@@ -192,7 +190,7 @@ export default function TeamSection() {
                     </p>
                   </div>
 
-                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  <p className="text-sm text-gray-100 leading-relaxed">
                     {member.bio}
                   </p>
 
@@ -216,7 +214,7 @@ export default function TeamSection() {
                       href={`https://linkedin.com/in/${member.linkedinHandle}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 bg-white text-navy rounded-lg hover:bg-navy/20 transition-colors"
+                      className="p-2 bg-gray-200 text-navy rounded-lg hover:bg-navy/20 transition-colors"
                     >
                       <FaLinkedin size={32} />
                     </a>
@@ -224,7 +222,7 @@ export default function TeamSection() {
                       href={`https://github.com/${member.githubHandle}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 bg-white text-black rounded-lg hover:bg-gray-200 transition-colors"
+                      className="p-2 bg-gray-200 text-black rounded-lg hover:bg-gray-200 transition-colors"
                     >
                       <FaGithub size={32} />
                     </a>
@@ -237,25 +235,25 @@ export default function TeamSection() {
 
         {/* Team Stats */}
         <AnimateOnScroll animation="fadeIn" delay={0.6}>
-          <div className="bg-clean rounded-2xl p-8 border border-gray-200">
+          <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               <div>
                 <div className="text-3xl font-bold text-blue-300 mb-1">5</div>
-                <div className="text-xl text-gray-600">Team Members</div>
+                <div className="text-xl text-gray-100">Team Members</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-orange mb-1">12+</div>
-                <div className="text-xl text-gray-600">Weeks Development</div>
+                <div className="text-xl text-gray-100">Weeks Development</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-green mb-1">100%</div>
-                <div className="text-xl  text-gray-600">Dedicated</div>
+                <div className="text-xl text-gray-100">Dedicated</div>
               </div>
               <div>
-                <div className=" flex justify-center text-3xl font-bold text-[#dbc1ac] items-center mb-1">
+                <div className="flex justify-center text-3xl font-bold text-[#dbc1ac] items-center mb-1">
                   <CgInfinity />
                 </div>
-                <div className="text-xl text-gray-600">Coffee Consumed</div>
+                <div className="text-xl text-gray-100">Coffee Consumed</div>
               </div>
             </div>
           </div>

@@ -31,16 +31,18 @@ export default function HeroSection() {
       <div className="container-max relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
-          <div className="space-y-8">
-            <AnimateOnScroll animation="fadeIn">
-              <div className="inline-flex justify items-center gap-2 bg-orange px-4 py-2 rounded-full text-md font-medium text-white">
-                <Zap size={32} />
-                Revolutionary Pharmacy Solution
-              </div>
-            </AnimateOnScroll>
+          <div className="space-y-4">
+            {/* <AnimateOnScroll animation="fadeIn">
+              {/* <div className="flex justify-center">
+                {/* <div className="section-header bg-orange">
+                  <Zap size={32} />
+                  Revolutionary Pharmacy Solution
+                </div> */}
+            {/* </div> */}
+            {/* </AnimateOnScroll>  */}
 
             <AnimateOnScroll animation="slideUp" delay={0.1}>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+              <h1 className="text-4xl text-center md:text-6xl font-bold leading-tight ">
                 PHARMACY ORDER
                 <br />
                 <span className="text-orange">TRACKING SYSTEM</span>
@@ -112,7 +114,6 @@ export default function HeroSection() {
               </div>
             </AnimateOnScroll>
           </div>
-
           {/* Right Content - Placeholder */}
           <AnimateOnScroll animation="fadeIn" delay={0.6}>
             <div className="flex justify-center lg:justify-end">
