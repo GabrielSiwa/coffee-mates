@@ -31,7 +31,7 @@ export default function HeroSection() {
       <div className="container-max relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
-          <div className="space-y-4">
+          <div className="space-y-8">
             {/* <AnimateOnScroll animation="fadeIn">
               {/* <div className="flex justify-center">
                 {/* <div className="section-header bg-orange">
@@ -51,13 +51,15 @@ export default function HeroSection() {
 
             <AnimateOnScroll animation="slideUp" delay={0.2}>
               <div className="text-center lg:text-left">
-                <div className="text-2xl lg:text-3xl font-bold mb-4">
+                {/* <div className="text-2xl lg:text-3xl font-bold mb-4">
                   <span className="text-red-500">From fax</span>
                   <span className="text-orange mx-3">to</span>
                   <span className="text-green-400">fast</span>
-                </div>
-                <p className="text-xl text-blue-700 dark:text-blue-300">
-                  Pharmacy Orders in Real Time.
+                </div> */}
+                <p className="text-xl text-gray-200">
+                  <span className="text-orange">Pharmacy </span>
+                  <span className="text-orange">Order </span>
+                  in Real Time.
                 </p>
               </div>
             </AnimateOnScroll>
