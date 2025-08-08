@@ -7,7 +7,7 @@ import TechStackSection from "@/components/TechStack";
 import DemoSection from "@/components/Demo";
 import RoadmapSection from "@/components/Roadmap";
 import Footer from "@/components/Footer";
-import FloatingNav from "@/components/FloatingNav";
+import FloatingNav from "@/components/Navbar";
 import ScrollToTop from "@/components/ScrollToTop";
 
 export default function Page() {
