@@ -151,7 +151,7 @@ export default function SolutionSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <AnimateOnScroll animation="fadeIn">
-            <div className="inline-flex items-center gap-2 bg-orange text-white px-6 py-4 rounded-full text-3xl font-semibold mb-8 shadow-lg">
+            <div className="section-header bg-orange text-white shadow-lg">
               <FlaskConical size={32} />
               Our Solution
             </div>
@@ -162,13 +162,11 @@ export default function SolutionSection() {
               <span className="text-red-500">From fax</span>
               <span className="text-orange mx-3">to</span>
               <span className="text-green-400">fast</span>
-              <br />
-              Modern Compounding Operations
             </h2>
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="slideUp" delay={0.2}>
-            <p className="text-2xl text-gray-100 max-w-4xl mx-auto leading-relaxed font-medium">
+            <p className="text-xl text-gray-100 max-w-4xl mx-auto leading-relaxed font-medium">
               A digital-hosted platform that allows pharmacies to place, view,
               and track orders while allowing employees to update statuses
               throughout fulfillment.
