@@ -1,34 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  AlertTriangle,
-  Phone,
-  FileText,
-  Clock,
-  TrendingDown,
-  AlertCircle,
-} from "lucide-react";
+import { AlertTriangle, Clock, TrendingDown, AlertCircle } from "lucide-react";
 import AnimateOnScroll from "./AnimateOnScroll";
+import { GiRotaryPhone } from "react-icons/gi";
+import { FaFax } from "react-icons/fa";
+import { MdFax } from "react-icons/md";
 
 export default function ProblemSection() {
   const timeline = [
     {
       year: "1876",
       tech: "The Telephone",
-      icon: Phone,
+      icon: GiRotaryPhone,
       color: "text-gray-600",
     },
     {
       year: "1964",
       tech: "The Fax Machine",
-      icon: FileText,
-      color: "text-gray-500",
+      icon: FaFax,
+      color: "text-gray-400 ",
     },
     {
       year: "2025",
       tech: "Still fax machines?",
-      icon: AlertTriangle,
+      icon: MdFax,
       color: "text-red-500",
     },
   ];
@@ -42,7 +38,7 @@ export default function ProblemSection() {
       desc: "Outdated communication",
     },
   ];
-
+  
   return (
     <section className="section-padding bg-[#03203d]" id="problem">
       <div className="container-max">

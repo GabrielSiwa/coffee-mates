@@ -16,11 +16,11 @@ const teamMembers = [
     linkedinHandle: "alessandra-claur",
     githubHandle: "alessandraclaur",
     bio: "Ensuring the highest standards of quality and reliability in our pharmacy tracking system.",
-    skills: [
-      "Quality Assurance",
-      "Testing",
-      "Process Improvement",
-      "Documentation",
+    developed: [
+      "QA & Test Documents",
+      "Employee Account Management",
+      "Notifications",
+      "ReCAPTCHA",
     ],
     achievements: ["QA Leadership", "Testing Expertise"],
     icon: Shield,
@@ -33,11 +33,11 @@ const teamMembers = [
     linkedinHandle: "lulubellefontelo",
     githubHandle: "LulubelleF",
     bio: "Managing and optimizing database systems for seamless pharmacy order tracking.",
-    skills: [
-      "Database Design",
-      "NoSQL",
-      "Data Management",
-      "Performance Tuning",
+    developed: [
+      "Database",
+      "Pharmacy Login",
+      "Order Details",
+      "Pharmacy Reports",
     ],
     achievements: ["Database Architecture", "Data Security"],
     icon: Database,
@@ -50,7 +50,12 @@ const teamMembers = [
     linkedinHandle: "gabrielsiwa",
     githubHandle: "GabrielSiwa",
     bio: "Leading the development of innovative pharmacy tracking solutions and system architecture.",
-    skills: ["Full-Stack Development", "System Architecture"],
+    developed: [
+      "Codebase",
+      "Order Management",
+      "Order Tracking",
+      "Content Safety",
+    ],
     achievements: ["Technical Leadership", "System Design"],
     icon: Code,
     color: "bg-green-500",
@@ -62,7 +67,13 @@ const teamMembers = [
     linkedinHandle: "benteruel",
     githubHandle: "BryanTeruel",
     bio: "Coordinating project development and ensuring timely delivery of pharmacy solutions.",
-    skills: ["Project Management", "Agile", "Team Coordination", "Planning"],
+    developed: [
+      "Project Management",
+      "APIs",
+      "Authentication",
+      "Session & Middleware",
+      "Security",
+    ],
     achievements: ["Project Leadership", "Team Management"],
     icon: Users,
     color: "bg-orange",
@@ -74,7 +85,12 @@ const teamMembers = [
     linkedinHandle: "mitzi-vera",
     githubHandle: "mitzi-vera",
     bio: "Analyzing business requirements and translating them into effective pharmacy solutions.",
-    skills: ["Business Analysis", "Requirements Gathering"],
+    developed: [
+      "Business Requirements",
+      "Sidebar",
+      "My Account updates",
+      "Employee Reports",
+    ],
     achievements: ["Business Strategy", "Process Optimization"],
     icon: BarChart3,
     color: "bg-indigo-500",
@@ -196,13 +212,13 @@ export default function TeamSection() {
 
                   {/* Skills */}
                   <div className="space-y-2">
-                    <div className="flex flex-wrap gap-1 justify-center">
-                      {member.skills.slice(0, 3).map((skill) => (
+                    <div className="flex flex-wrap h-24 gap-1 justify-center items-center">
+                      {member.developed.map((developed) => (
                         <span
-                          key={skill}
-                          className="px-2 py-1 bg-orange/10 text-orange text-xs rounded-full"
+                          key={developed}
+                          className="px-2 py-1 bg-orange/10 text-orange text-xs rounded-full text-center"
                         >
-                          {skill}
+                          {developed}
                         </span>
                       ))}
                     </div>
