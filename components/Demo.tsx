@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import {
   X,
   ChevronLeft,
@@ -19,7 +18,7 @@ import AnimateOnScroll from "./AnimateOnScroll";
 const demoImages = [
   {
     id: 1,
-    src: "/demo/login-screen.png",
+    src: "/demo/login-demo.mp4",
     alt: "Pharmacy Login Interface",
     title: "Secure Login System",
     description: "Multi-role authentication for pharmacies and employees",
@@ -28,7 +27,7 @@ const demoImages = [
   },
   {
     id: 2,
-    src: "/demo/dashboard.png",
+    src: "/demo/dashboard.mp4",
     alt: "Order Management Dashboard",
     title: "Real-time Dashboard",
     description: "Comprehensive order tracking and management interface",
@@ -37,7 +36,7 @@ const demoImages = [
   },
   {
     id: 3,
-    src: "/demo/order-tracking.png",
+    src: "/demo/trackorder-demo.mp4",
     alt: "Order Tracking Interface",
     title: "Multi-Stage Tracking",
     description: "Track orders through every stage of processing",
@@ -46,7 +45,7 @@ const demoImages = [
   },
   {
     id: 4,
-    src: "/demo/mobile-view.png",
+    src: "/demo/mobile-view.mp4",
     alt: "Mobile Responsive View",
     title: "Mobile Experience",
     description: "Optimized interface for mobile devices",
@@ -164,12 +163,15 @@ export default function DemoSection() {
                       />
                     ) : (
                       <>
-                        <Image
+                        <video
                           src={image.src}
-                          alt={image.alt}
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          muted
+                          loop
+                          playsInline
                           onError={() => handleImageError(image.id)}
+                          onMouseEnter={(e) => e.currentTarget.play()}
+                          onMouseLeave={(e) => e.currentTarget.pause()}
                         />
 
                         {/* Overlay */}
@@ -285,14 +287,15 @@ export default function DemoSection() {
                 </button>
               </div>
 
-              {/* Image */}
+              {/* Video */}
               <div className="relative">
-                <Image
+                <video
                   src={selectedImageData.src}
-                  alt={selectedImageData.alt}
-                  width={1200}
-                  height={800}
                   className="w-full h-auto max-h-[60vh] object-contain"
+                  controls
+                  muted
+                  loop
+                  playsInline
                 />
 
                 {/* Navigation */}
