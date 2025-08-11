@@ -205,14 +205,14 @@ export default function TeamSection() {
                       {member.role}
                     </p>
                   </div>
-
+                  {/* 
                   <p className="text-sm text-gray-100 leading-relaxed">
                     {member.bio}
-                  </p>
+                  </p> */}
 
                   {/* Skills */}
                   <div className="space-y-2">
-                    <div className="flex flex-wrap h-24 gap-1 justify-center items-center">
+                    <div className="flex flex-wrap h-32 gap-1 justify-center items-center">
                       {member.developed.map((developed) => (
                         <span
                           key={developed}
