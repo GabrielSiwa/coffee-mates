@@ -124,7 +124,7 @@ export default function HeroSection() {
                 {/* POTS Image Container */}
                 <div className="relative">
                   <Image
-                    src="/images/tracking-picture.png"
+                    src="/images/tracking.png"
                     alt="POTS - Pharmacy Order Tracking System"
                     width={500}
                     height={400}
