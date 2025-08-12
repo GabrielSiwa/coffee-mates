@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   Shield,
   Zap,
@@ -116,84 +117,42 @@ export default function HeroSection() {
               </div>
             </AnimateOnScroll>
           </div>
-          {/* Right Content - Placeholder */}
+          {/* Right Content - POTS Image */}
           <AnimateOnScroll animation="fadeIn" delay={0.6}>
-            <div className="flex justify-center lg:justify-end">
-              <div className="relative max-w-sm w-full">
-                {/* Placeholder Container */}
-                <div className="bg-gray-100/60 dark:bg-gray-800/60 backdrop-blur-sm p-8 rounded-2xl border border-gray-200/50 dark:border-gray-700/50">
-                  {/* Placeholder Content */}
-                  <div className="text-center space-y-6">
-                    {/* Icon Stack */}
-                    <div className="flex justify-center items-center gap-4">
-                      <motion.div
-                        className="bg-orange/20 p-4 rounded-xl"
-                        animate={{ y: [0, -10, 0] }}
-                        transition={{ duration: 3, repeat: Infinity }}
-                      >
-                        <Monitor className="w-8 h-8 text-orange" />
-                      </motion.div>
-                    </div>
+            <div className="flex justify-center">
+              <div className="relative max-w-lg w-full">
+                {/* POTS Image Container */}
+                <div className="relative">
+                  <Image
+                    src="/images/tracking-picture.png"
+                    alt="POTS - Pharmacy Order Tracking System"
+                    width={500}
+                    height={400}
+                    className="w-full h-auto rounded-2xl shadow-2xl"
+                    priority
+                  />
 
-                    {/* Placeholder Text */}
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-2">
-                        Coming Soon
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-300 text-sm">
-                        Interactive demo preview
-                      </p>
-                    </div>
+                  {/* Floating Accent Elements */}
+                  <motion.div
+                    className="absolute -top-4 -right-4 bg-orange text-white p-3 rounded-full shadow-lg"
+                    animate={{ rotate: [0, 360] }}
+                    transition={{
+                      duration: 10,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                  >
+                    <Zap size={20} />
+                  </motion.div>
 
-                    {/* Animated Elements */}
-                    <div className="space-y-3">
-                      <motion.div
-                        className="h-2 bg-gray-300/50 dark:bg-gray-600/50 rounded-full overflow-hidden"
-                        initial={{ width: 0 }}
-                        animate={{ width: "100%" }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                      >
-                        <motion.div
-                          className="h-full bg-orange rounded-full"
-                          initial={{ width: "0%" }}
-                          animate={{ width: "100%" }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                        />
-                      </motion.div>
-                    </div>
-
-                    {/* Bottom Badge */}
-                    <div className="pt-4 border-t border-gray-300/30 dark:border-gray-600/30">
-                      <div className="inline-flex items-center gap-2 bg-gray-200/60 dark:bg-gray-700/50 px-3 py-1 rounded-full text-xs">
-                        <Database size={12} className="text-blue" />
-                        <span className="text-gray-700 dark:text-gray-300">
-                          Pharmacy Order Tracking System
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                  <motion.div
+                    className="absolute -bottom-4 -left-4 bg-green text-white p-2 rounded-full shadow-lg"
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{ duration: 3, repeat: Infinity }}
+                  >
+                    <Shield size={18} />
+                  </motion.div>
                 </div>
-
-                {/* Floating Accent Elements */}
-                <motion.div
-                  className="absolute -top-4 -right-4 bg-orange text-white p-3 rounded-full shadow-lg"
-                  animate={{ rotate: [0, 360] }}
-                  transition={{
-                    duration: 10,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                >
-                  <Zap size={20} />
-                </motion.div>
-
-                <motion.div
-                  className="absolute -bottom-4 -left-4 bg-green text-white p-2 rounded-full shadow-lg"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                >
-                  <Shield size={18} />
-                </motion.div>
               </div>
             </div>
           </AnimateOnScroll>

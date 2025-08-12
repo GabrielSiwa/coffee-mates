@@ -122,16 +122,19 @@ export default function TechStackSection() {
       <div className="container-max">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <AnimateOnScroll animation="fadeIn">
-            <div className="inline-flex items-center gap-2 bg-blue text-white px-6 py-4 rounded-full text-3xl font-semibold mb-4 shadow-lg">
+          {/* <AnimateOnScroll animation="fadeIn">
+            {/* <div className="inline-flex items-center gap-2 text-blue px-6 py-4  text-3xl font-semibold mb-4">
               <Code size={32} />
               Technology Stack
-            </div>
-          </AnimateOnScroll>
+            </div> */}
+          {/* </AnimateOnScroll>  */}
 
           <AnimateOnScroll animation="slideUp" delay={0.1}>
             <h2 className="section-subheader">
-              <span className="text-blue">Powerful</span> Technologies
+              <span className="text-blue inline-flex justify-center items-center gap-3">
+                <Code size={32} />
+                Powerful Technologies
+              </span>
             </h2>
           </AnimateOnScroll>
 

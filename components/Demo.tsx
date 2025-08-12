@@ -124,25 +124,20 @@ export default function DemoSection() {
       <section className="section-padding bg-[#03203d]" id="demo">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-8">
             <AnimateOnScroll animation="fadeIn">
-              <div className="section-header bg-orange-700">
-                <Eye size={32} />
-                Interactive Demo
-              </div>
               <h2 className="section-subheader font-bold text-white">
                 See <span className="text-orange">POTS</span> in Action
               </h2>
-              <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+              {/* <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
                 Explore our pharmacy order tracking system through these
                 interactive previews and see how we're revolutionizing
                 medication order management.
-              </p>
+              </p> */}
             </AnimateOnScroll>
           </div>
-
           {/* Demo Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
             {demoImages.map((image, index) => (
               <AnimateOnScroll
                 key={image.id}
@@ -154,7 +149,7 @@ export default function DemoSection() {
                   whileHover={{ y: -5 }}
                 >
                   {/* Image Container */}
-                  <div className="relative h-64 overflow-hidden">
+                  <div className="relative h-56 overflow-hidden">
                     {imageErrors.has(image.id) ? (
                       <DemoPlaceholder
                         title={image.title}
@@ -174,7 +169,7 @@ export default function DemoSection() {
                           onMouseLeave={(e) => e.currentTarget.pause()}
                         />
 
-                        {/* Overlay */}
+                        {/* Overlay
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                           <div className="absolute bottom-4 left-4 right-4">
                             <button
@@ -185,14 +180,7 @@ export default function DemoSection() {
                               View Demo
                             </button>
                           </div>
-                        </div>
-
-                        {/* Category Badge */}
-                        <div className="absolute top-4 left-4">
-                          <span className="px-3 py-1 bg-blue text-white text-xs font-medium rounded-full">
-                            {image.category}
-                          </span>
-                        </div>
+                        </div> */}
 
                         {/* Device Indicator */}
                         <div className="absolute top-4 right-4 text-white">
@@ -209,11 +197,11 @@ export default function DemoSection() {
                   </div>
 
                   {/* Content */}
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                  <div className="p-3">
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
                       {image.title}
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-4">
+                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
                       {image.description}
                     </p>
 
@@ -231,10 +219,8 @@ export default function DemoSection() {
               </AnimateOnScroll>
             ))}
           </div>
-
-          {/* Call to Action */}
-          <AnimateOnScroll animation="fadeIn" delay={0.4}>
-            <div className="text-center">
+          {/* <AnimateOnScroll animation="fadeIn" delay={0.4}>
+            {/* <div className="text-center">
               <div className="bg-gradient-to-r from-navy to-orange p-8 rounded-xl text-white">
                 <h3 className="text-2xl font-bold mb-4">
                   Ready to Experience POTS?
@@ -247,8 +233,8 @@ export default function DemoSection() {
                   Schedule Live Demo
                 </button>
               </div>
-            </div>
-          </AnimateOnScroll>
+            </div> */}
+          {/* </AnimateOnScroll> */}
         </div>
       </section>
 

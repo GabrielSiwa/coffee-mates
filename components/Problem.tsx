@@ -38,14 +38,14 @@ export default function ProblemSection() {
       desc: "Outdated communication",
     },
   ];
-  
+
   return (
     <section className="section-padding bg-[#03203d]" id="problem">
       <div className="container-max">
         {/* Section Header */}
         <div className="text-center mb-8">
           <AnimateOnScroll animation="fadeIn">
-            <div className="section-header bg-red-900/80 text-red-400 s">
+            <div className="section-header text-red-600">
               <AlertTriangle size={32} />
               The Challenge
             </div>
@@ -59,7 +59,7 @@ export default function ProblemSection() {
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="slideUp" delay={0.2}>
-            <p className="text-xl text-gray-100 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-100 max-w-2xl mx-auto">
               From historical communication to modern frustrations
             </p>
           </AnimateOnScroll>
@@ -88,70 +88,129 @@ export default function ProblemSection() {
 
         {/* Timeline */}
         <div className="max-w-3xl mx-auto mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {timeline.map((item, idx) => (
-              <AnimateOnScroll
-                key={idx}
-                animation="slideUp"
-                delay={0.4 + idx * 0.1}
+          <div className="relative">
+            {/* Timeline connecting line - visible on all screen sizes */}
+            <AnimateOnScroll animation="slideLeft" delay={0.8}>
+              <motion.div
+                className="absolute top-24 left-1/6 right-1/6 h-0.5 bg-red-500"
+                initial={{ width: 0 }}
+                whileInView={{ width: "80%" }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
               >
                 <motion.div
-                  className="card-primary p-6 text-center group hover:scale-105 transition-all duration-300"
-                  whileHover={{ y: -8 }}
-                >
-                  <div
-                    className={`w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center shadow-lg ${
-                      idx === 2
-                        ? "bg-gradient-to-r from-red-500 to-orange-500"
-                        : "bg-gray-700"
-                    }`}
-                  >
-                    <item.icon
-                      className={`w-8 h-8 ${
-                        idx === 2 ? "text-white" : item.color
-                      }`}
-                    />
-                  </div>
-                  <div className={`text-2xl font-bold ${item.color} mb-2`}>
-                    {item.year}
-                  </div>
-                  <div className="text-lg font-semibold text-white">
-                    {item.tech}
-                  </div>
-                </motion.div>
-              </AnimateOnScroll>
-            ))}
-          </div>
-        </div>
-
-        {/* Problem Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16">
-          {problems.map((problem, idx) => (
-            <AnimateOnScroll
-              key={idx}
-              animation="slideUp"
-              delay={0.7 + idx * 0.1}
-            >
-              <motion.div
-                className="card-primary p-6 text-center group hover:scale-105 transition-all duration-300"
-                whileHover={{ y: -8 }}
-              >
-                <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-red-500 to-orange-500 rounded-2xl flex items-center justify-center group-hover:rotate-12 transition-transform">
-                  <problem.icon className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  {problem.title}
-                </h3>
-                <p className="text-gray-100">{problem.desc}</p>
+                  className="w-3 h-3 bg-red-500 rounded-full border-2 border-white absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2"
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  transition={{ delay: 1.6, duration: 0.3, ease: "easeOut" }}
+                ></motion.div>
+                <motion.div
+                  className="w-3 h-3 bg-red-500 rounded-full border-2 border-white absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  transition={{ delay: 1.8, duration: 0.3, ease: "easeOut" }}
+                ></motion.div>
               </motion.div>
             </AnimateOnScroll>
-          ))}
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {timeline.map((item, idx) => (
+                <AnimateOnScroll
+                  key={idx}
+                  animation="slideUp"
+                  delay={0.4 + idx * 0.1}
+                >
+                  <motion.div
+                    className="card-primary p-6 text-center group hover:scale-105 transition-all duration-300 relative"
+                    whileHover={{ y: -8 }}
+                  >
+                    {/* Mobile timeline connectors */}
+                    {idx < timeline.length - 1 && (
+                      <div className="md:hidden absolute -bottom-8 left-1/2 transform -translate-x-1/2">
+                        <div className="w-0.5 h-8 bg-gradient-to-b from-red-500 to-orange-500"></div>
+                        <div className="w-3 h-3 bg-red-500 rounded-full border-2 border-white absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                        <div className="w-3 h-3 bg-orange-500 rounded-full border-2 border-white absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2"></div>
+                      </div>
+                    )}
+
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center shadow-lg relative z-10 bg-gradient-to-r from-red-500 to-orange-500">
+                      <item.icon className="w-8 h-16 text-white" />
+                    </div>
+                    <div className={`text-2xl font-bold ${item.color} mb-2`}>
+                      {item.year}
+                    </div>
+                    <div className="text-lg font-semibold text-white">
+                      {item.tech}
+                    </div>
+                  </motion.div>
+                </AnimateOnScroll>
+              ))}
+            </div>
+          </div>
+        </div>
+        {/* Problem Cards */}
+        <div className="max-w-4xl mx-auto mb-16">
+          <div className="relative">
+            {/* Problem Cards connecting line - visible on all screen sizes */}
+            <AnimateOnScroll animation="slideLeft" delay={1.2}>
+              <motion.div
+                className="absolute top-24 left-1/6 right-1/6 h-0.5 bg-gradient-to-r from-red-500 to-orange-500"
+                initial={{ width: 0 }}
+                whileInView={{ width: "80%" }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
+              >
+                <motion.div
+                  className="w-3 h-3 bg-red-500 rounded-full border-2 border-white absolute top-1/2 left-0 transform -translate-x-1/2 -translate-y-1/2"
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  transition={{ delay: 1.6, duration: 0.3, ease: "easeOut" }}
+                ></motion.div>
+                <motion.div
+                  className="w-3 h-3 bg-orange-500 rounded-full border-2 border-white absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2"
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  transition={{ delay: 1.8, duration: 0.3, ease: "easeOut" }}
+                ></motion.div>
+              </motion.div>
+            </AnimateOnScroll>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {problems.map((problem, idx) => (
+                <AnimateOnScroll
+                  key={idx}
+                  animation="slideUp"
+                  delay={0.7 + idx * 0.1}
+                >
+                  <motion.div
+                    className="card-primary p-6 text-center group hover:scale-105 transition-all duration-300 relative"
+                    whileHover={{ y: -8 }}
+                  >
+                    {/* Mobile problem cards connectors */}
+                    {idx < problems.length - 1 && (
+                      <div className="md:hidden absolute -bottom-8 left-1/2 transform -translate-x-1/2">
+                        <div className="w-0.5 h-8 bg-gradient-to-b from-red-500 to-orange-500"></div>
+                        <div className="w-3 h-3 bg-red-500 rounded-full border-2 border-white absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+                        <div className="w-3 h-3 bg-orange-500 rounded-full border-2 border-white absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2"></div>
+                      </div>
+                    )}
+
+                    <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-red-500 to-orange-500 rounded-2xl flex items-center justify-center group-hover:rotate-12 transition-transform relative z-10">
+                      <problem.icon className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="text-lg font-bold text-white mb-2">
+                      {problem.title}
+                    </h3>
+                    <p className="text-gray-100">{problem.desc}</p>
+                  </motion.div>
+                </AnimateOnScroll>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Call to Action */}
         <AnimateOnScroll animation="fadeIn" delay={1}>
           <div className="text-center">
-            <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg text-gray-100 max-w-3xl mx-auto leading-relaxed">
               Manual communication via telephone and fax machines leads to
               delays, errors, and frustration.
               <span className="text-orange font-semibold">
