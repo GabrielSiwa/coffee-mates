@@ -49,7 +49,7 @@ export default function Tooltip({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             transition={{ duration: 0.2, delay: delay }}
-            className={`absolute z-50 px-3 py-2 text-sm font-medium text-white bg-gray-800 dark:bg-gray-200 dark:text-gray-800 rounded-lg shadow-lg whitespace-nowrap ${positionClasses[position]}`}
+            className={`absolute z-50 px-3 py-2 text-sm font-medium text-white bg-gray-800 rounded-lg shadow-lg whitespace-nowrap ${positionClasses[position]}`}
           >
             {content}
             <div

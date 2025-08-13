@@ -76,7 +76,7 @@ const benefits = [
     icon: Shield,
     label: "99.9%",
     desc: "Security Uptime",
-    color: "text-green-600",
+    color: "text-green",
     bgColor: "bg-green",
   },
   {
@@ -150,23 +150,25 @@ export default function SolutionSection() {
       <div className="container-max">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <AnimateOnScroll animation="fadeIn">
-            <div className="section-header bg-orange text-white shadow-lg">
-              <FlaskConical size={32} />
-              Our Solution
-            </div>
-          </AnimateOnScroll>
-
           <AnimateOnScroll animation="slideUp" delay={0.1}>
-            <h2 className="section-subheader">
-              <span className="text-red-500">From fax</span>
-              <span className="text-orange mx-3">to</span>
-              <span className="text-green-400">fast</span>
+            <h2 className="section-header">
+              <span className="text-green inline-flex justify-center items-center gap-3">
+                <FlaskConical size={32} />
+                Our Solution
+              </span>
             </h2>
           </AnimateOnScroll>
 
+          <AnimateOnScroll animation="slideUp" delay={0.15}>
+            <h3 className="text-3xl font-bold mb-6">
+              <span className="text-red-500">From fax</span>
+              <span className="text-orange mx-3">to</span>
+              <span className="text-green">fast</span>
+            </h3>
+          </AnimateOnScroll>
+
           <AnimateOnScroll animation="slideUp" delay={0.2}>
-            <p className="text-xl text-gray-100 max-w-4xl mx-auto leading-relaxed font-medium">
+            <p className="text-lg text-gray-100 max-w-4xl mx-auto leading-relaxed font-medium">
               A digital-hosted platform that allows pharmacies to place, view,
               and track orders while allowing employees to update statuses
               throughout fulfillment.
@@ -185,7 +187,7 @@ export default function SolutionSection() {
           {solutions.map((solution, idx) => (
             <motion.div key={idx} variants={cardVariants} className="group">
               <motion.div
-                className={`relative overflow-hidden rounded-3xl bg-gray-900/50 p-10 h-96 flex flex-col transition-all duration-500 backdrop-blur-sm`}
+                className={`relative overflow-hidden rounded-3xl bg-gray-900/50 p-10 h-86 flex flex-col transition-all duration-500 backdrop-blur-sm`}
                 whileHover={
                   shouldReduceMotion
                     ? {}
@@ -202,10 +204,10 @@ export default function SolutionSection() {
                   className={`absolute inset-0 opacity-5 group-hover:opacity-10 transition-opacity duration-500`}
                 />
 
-                {/* Enhanced Icon with better spacing */}
-                <div className="relative mb-6">
+                {/* Enhanced Icon with title beside it */}
+                <div className="relative mb-6 flex items-center gap-4">
                   <motion.div
-                    className={`w-16 h-16 ${solution.iconBg} rounded-2xl flex items-center justify-center shadow-lg`}
+                    className={`w-16 h-16 ${solution.iconBg} rounded-2xl flex items-center justify-center shadow-lg flex-shrink-0`}
                     whileHover={
                       shouldReduceMotion ? {} : { rotate: 8, scale: 1.15 }
                     }
@@ -213,15 +215,15 @@ export default function SolutionSection() {
                   >
                     <solution.icon className="w-8 h-8 text-white" />
                   </motion.div>
+
+                  {/* Title beside icon */}
+                  <h3 className="text-2xl font-bold text-white group-hover:text-orange transition-colors duration-400">
+                    {solution.title}
+                  </h3>
                 </div>
 
-                {/* Title with improved styling */}
-                <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-orange transition-colors duration-400">
-                  {solution.title}
-                </h3>
-
                 {/* Description with better readability */}
-                <p className="text-lg text-gray-100 mb-6 leading-relaxed flex-1">
+                <p className="text-lg text-gray-100 leading-relaxed mb-6">
                   {solution.description}
                 </p>
 
@@ -242,13 +244,13 @@ export default function SolutionSection() {
                 </ul>
 
                 {/* Subtle hover indicator */}
-                <motion.div
+                {/* <motion.div
                   className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   initial={{ scale: 0.8 }}
                   whileHover={{ scale: 1.1 }}
                 >
                   <ArrowRight className="w-6 h-6 text-orange" />
-                </motion.div>
+                </motion.div> */}
               </motion.div>
             </motion.div>
           ))}
@@ -336,7 +338,7 @@ export default function SolutionSection() {
 
             <motion.button
               onClick={() => scrollToSection("demo")}
-              className="inline-flex items-center gap-3 bg-white text-navy px-8 py-4 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300"
+              className="inline-flex items-center gap-3 bg-gray-800 text-orange px-8 py-4 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300"
               whileHover={shouldReduceMotion ? {} : { scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >

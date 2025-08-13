@@ -143,9 +143,10 @@ export default function TeamSection() {
               </p>
             </div>
             <h2 className="text-4xl font-bold text-white mb-6">
-              The Team Behind <span className="text-orange">POTS</span>
+              The Team Behind Pharmacy Order Tracking System{" "}
+              <span className="text-orange">(POTS)</span>
             </h2>
-            <p className="text-xl text-gray-100 max-w-3xl mx-auto">
+            <p className="text-lg text-gray-100 max-w-3xl mx-auto">
               A dedicated group of software developer students passionate about
               revolutionizing pharmacy operations through innovative technology
               solutions.
@@ -154,7 +155,7 @@ export default function TeamSection() {
         </div>
 
         {/* Team Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mb-8 mt-8">
           {teamMembers.map((member, index) => (
             <AnimateOnScroll
               key={member.name}
@@ -205,27 +206,27 @@ export default function TeamSection() {
                       {member.role}
                     </p>
                   </div>
-
+                  {/* 
                   <p className="text-sm text-gray-100 leading-relaxed">
                     {member.bio}
-                  </p>
+                  </p> */}
 
                   {/* Skills */}
                   <div className="space-y-2">
-                    <div className="flex flex-wrap h-24 gap-1 justify-center items-center">
+                    <div className="h-48 flex flex-col justify-start items-center ">
                       {member.developed.map((developed) => (
-                        <span
+                        <div
                           key={developed}
-                          className="px-2 py-1 bg-orange/10 text-orange text-xs rounded-full text-center"
+                          className="text-orange text-sm text-center py-2"
                         >
                           {developed}
-                        </span>
+                        </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Social Links */}
-                  <div className="flex justify-center gap-3 pt-2">
+                  <div className="flex justify-center gap-3 pt-4w">
                     <a
                       href={`https://linkedin.com/in/${member.linkedinHandle}`}
                       target="_blank"
@@ -238,7 +239,7 @@ export default function TeamSection() {
                       href={`https://github.com/${member.githubHandle}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 bg-gray-200 text-black rounded-lg hover:bg-gray-200 transition-colors"
+                      className="p-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors"
                     >
                       <FaGithub size={32} />
                     </a>

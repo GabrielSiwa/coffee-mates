@@ -7,13 +7,13 @@ export default function RoadmapSection() {
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-3xl font-bold mb-10">Future Roadmap & Q&A</h2>
 
-        <p className="text-lg text-gray-700 dark:text-gray-100 mb-6">
+        <p className="text-lg text-gray-100 mb-6">
           We’re committed to continuously improving the Pharmacy Order Tracking
           System based on user feedback, security best practices, and evolving
           technologies.
         </p>
 
-        <div className="text-left space-y-4 text-gray-800 dark:text-gray-100">
+        <div className="text-left space-y-4 text-gray-100">
           <div>
             <h3 className="font-semibold">🔄 Upcoming Features:</h3>
             <ul className="list-disc list-inside">
