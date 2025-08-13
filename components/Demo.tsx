@@ -45,12 +45,12 @@ const demoImages = [
   },
   {
     id: 4,
-    src: "/demo/mobile-view.mp4",
-    alt: "Mobile Responsive View",
-    title: "Mobile Experience",
-    description: "Optimized interface for mobile devices",
-    category: "Mobile",
-    device: "mobile",
+    src: "/demo/content-safety-demo.mp4",
+    alt: "Content Safety Interface",
+    title: "Content Safety",
+    description: "Ensuring safe and compliant content delivery",
+    category: "Content",
+    device: "desktop",
   },
 ];
 
