@@ -213,7 +213,7 @@ export default function TeamSection() {
 
                   {/* Skills */}
                   <div className="space-y-2">
-                    <div className="h-40 flex flex-col justify-start items-center ">
+                    <div className="h-48 flex flex-col justify-start items-center ">
                       {member.developed.map((developed) => (
                         <div
                           key={developed}
