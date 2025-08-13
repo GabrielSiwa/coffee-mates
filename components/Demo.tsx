@@ -22,25 +22,23 @@ const demoImages = [
     alt: "Pharmacy Login Interface",
     title: "Secure Login System",
     description: "Multi-role authentication for pharmacies and employees",
-    category: "Authentication",
     device: "desktop",
   },
   {
     id: 2,
-    src: "/demo/dashboard.mp4",
-    alt: "Order Management Dashboard",
-    title: "Real-time Dashboard",
-    description: "Comprehensive order tracking and management interface",
-    category: "Dashboard",
+    src: "/demo/orders-demo.mp4",
+    alt: "Placing Order",
+    title: "Real-time Order Placement",
+    description: "Seamless order management for pharmacies",
     device: "desktop",
   },
   {
     id: 3,
-    src: "/demo/trackorder-demo.mp4",
+    src: "/demo/tracking-demo.mp4",
     alt: "Order Tracking Interface",
     title: "Multi-Stage Tracking",
     description: "Track orders through every stage of processing",
-    category: "Tracking",
+
     device: "desktop",
   },
   {
@@ -49,7 +47,6 @@ const demoImages = [
     alt: "Content Safety Interface",
     title: "Content Safety",
     description: "Ensuring safe and compliant content delivery",
-    category: "Content",
     device: "desktop",
   },
 ];
@@ -311,9 +308,7 @@ export default function DemoSection() {
                       key={img.id}
                       onClick={() => setSelectedImage(img.id)}
                       className={`w-2 h-2 rounded-full transition-colors ${
-                        img.id === selectedImage
-                          ? "bg-orange"
-                          : "bg-gray-600"
+                        img.id === selectedImage ? "bg-orange" : "bg-gray-600"
                       }`}
                     />
                   ))}
