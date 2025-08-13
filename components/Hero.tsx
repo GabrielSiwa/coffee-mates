@@ -22,7 +22,13 @@ export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      const elementPosition = element.offsetTop;
+      const offsetPosition = elementPosition - 60;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
     }
   };
 
@@ -105,14 +111,14 @@ export default function HeroSection() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <button
                     onClick={() => scrollToSection("demo")}
-                    className="bg-orange hover:bg-orange/90 text-white px-6 py-3 rounded-lg font-semibold flex items-center gap-2 justify-center transition-colors"
+                    className="cursor-pointer bg-orange hover:bg-orange/90 text-white px-6 py-3 rounded-lg font-semibold flex items-center gap-2 justify-center transition-colors"
                   >
                     View Live System Demo
                     <ArrowRight size={20} />
                   </button>
                   <button
                     onClick={() => scrollToSection("tech-stack")}
-                    className="bg-transparent border-2 border-gray-300 text-gray-300 hover:bg-gray-300 hover:text-gray-900 px-6 py-3 rounded-lg font-semibold flex items-center gap-2 justify-center transition-colors"
+                    className="cursor-pointer bg-transparent border-2 border-gray-300 text-gray-300 hover:bg-gray-300 hover:text-gray-900 px-6 py-3 rounded-lg font-semibold flex items-center gap-2 justify-center transition-colors"
                   >
                     <Play size={20} />
                     See How It Works
