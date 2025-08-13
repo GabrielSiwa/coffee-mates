@@ -131,10 +131,10 @@ export default function TeamSection() {
             </div>
             <div className="mb-4">
               <p className="text-gray-100">
-                Visit the website{" "}
+                Visit POTS!{" "}
                 <a
                   href="https://integrum-pots-cbeugbc6ewafd4gp.canadacentral-01.azurewebsites.net/"
-                  className="text-blue-400 underline hover:text-blue-300 transition-colors"
+                  className="text-blue-300 underline underline-offset-3 hover:text-orange-300 transition-colors "
                   target="_blank"
                   rel="noopener noreferrer"
                 >
