@@ -145,7 +145,7 @@ export default function DemoSection() {
                 delay={index * 0.1}
               >
                 <motion.div
-                  className="group relative bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300"
+                  className="group relative bg-gray-800 rounded-xl shadow-lg overflow-hidden border border-gray-700 hover:shadow-xl transition-all duration-300"
                   whileHover={{ y: -5 }}
                 >
                   {/* Image Container */}
@@ -198,7 +198,7 @@ export default function DemoSection() {
 
                   {/* Content */}
                   <div className="p-3">
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
+                    <h3 className="text-lg font-bold text-white mb-1">
                       {image.title}
                     </h3>
                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
@@ -229,7 +229,7 @@ export default function DemoSection() {
                   Contact us to schedule a live demonstration and see how our
                   pharmacy order tracking system can transform your operations.
                 </p>
-                <button className="bg-white text-navy px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                <button className="bg-gray-800 text-orange px-8 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors">
                   Schedule Live Demo
                 </button>
               </div>
@@ -249,7 +249,7 @@ export default function DemoSection() {
             onClick={closeLightbox}
           >
             <motion.div
-              className="relative max-w-5xl max-h-[90vh] bg-white dark:bg-gray-800 rounded-xl overflow-hidden"
+              className="relative max-w-5xl max-h-[90vh] bg-gray-800 rounded-xl overflow-hidden"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
@@ -258,7 +258,7 @@ export default function DemoSection() {
               {/* Header */}
               <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                  <h3 className="text-xl font-bold text-white">
                     {selectedImageData.title}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400">
@@ -267,7 +267,7 @@ export default function DemoSection() {
                 </div>
                 <button
                   onClick={closeLightbox}
-                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                  className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
                 >
                   <X size={24} />
                 </button>
@@ -300,7 +300,7 @@ export default function DemoSection() {
               </div>
 
               {/* Footer */}
-              <div className="p-6 bg-gray-50 dark:bg-gray-900 flex items-center justify-between">
+              <div className="p-6 bg-gray-900 flex items-center justify-between">
                 <span className="text-sm text-gray-600 dark:text-gray-400">
                   {demoImages.findIndex((img) => img.id === selectedImage) + 1}{" "}
                   of {demoImages.length}
@@ -313,7 +313,7 @@ export default function DemoSection() {
                       className={`w-2 h-2 rounded-full transition-colors ${
                         img.id === selectedImage
                           ? "bg-orange"
-                          : "bg-gray-300 dark:bg-gray-600"
+                          : "bg-gray-600"
                       }`}
                     />
                   ))}

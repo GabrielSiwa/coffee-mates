@@ -338,7 +338,7 @@ export default function SolutionSection() {
 
             <motion.button
               onClick={() => scrollToSection("demo")}
-              className="inline-flex items-center gap-3 bg-white text-navy px-8 py-4 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300"
+              className="inline-flex items-center gap-3 bg-gray-800 text-orange px-8 py-4 rounded-2xl font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300"
               whileHover={shouldReduceMotion ? {} : { scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >

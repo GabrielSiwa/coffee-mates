@@ -239,7 +239,7 @@ export default function TeamSection() {
                       href={`https://github.com/${member.githubHandle}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 bg-gray-200 text-black rounded-lg hover:bg-gray-200 transition-colors"
+                      className="p-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors"
                     >
                       <FaGithub size={32} />
                     </a>

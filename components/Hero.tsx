@@ -69,7 +69,7 @@ export default function HeroSection() {
               </AnimateOnScroll>
 
               <AnimateOnScroll animation="slideUp" delay={0.3}>
-                <p className="text-lg text-gray-700 dark:text-gray-300 max-w-xl">
+                <p className="text-lg text-gray-300 max-w-xl">
                   Transform your compounding operations with our cutting-edge
                   tracking system that eliminates delays and increases
                   transparency.
@@ -79,21 +79,21 @@ export default function HeroSection() {
               {/* Feature Pills */}
               <AnimateOnScroll animation="slideUp" delay={0.4}>
                 <div className="flex flex-wrap gap-4">
-                  <div className="flex items-center gap-2 bg-gray-100/80 dark:bg-gray-800/50 px-4 py-2 rounded-full">
+                  <div className="flex items-center gap-2 bg-gray-800/50 px-4 py-2 rounded-full">
                     <Shield size={16} className="text-green" />
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <span className="text-sm font-medium text-gray-300">
                       Secure
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 bg-gray-100/80 dark:bg-gray-800/50 px-4 py-2 rounded-full">
+                  <div className="flex items-center gap-2 bg-gray-800/50 px-4 py-2 rounded-full">
                     <Zap size={16} className="text-orange" />
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <span className="text-sm font-medium text-gray-300">
                       Fast
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 bg-gray-100/80 dark:bg-gray-800/50 px-4 py-2 rounded-full">
+                  <div className="flex items-center gap-2 bg-gray-800/50 px-4 py-2 rounded-full">
                     <Clock size={16} className="text-blue" />
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <span className="text-sm font-medium text-gray-300">
                       Scalable
                     </span>
                   </div>
@@ -112,7 +112,7 @@ export default function HeroSection() {
                   </button>
                   <button
                     onClick={() => scrollToSection("tech-stack")}
-                    className="bg-transparent border-2 border-navy text-navy hover:bg-navy hover:text-white dark:border-gray-300 dark:text-gray-300 dark:hover:bg-gray-300 dark:hover:text-gray-900 px-6 py-3 rounded-lg font-semibold flex items-center gap-2 justify-center transition-colors"
+                    className="bg-transparent border-2 border-gray-300 text-gray-300 hover:bg-gray-300 hover:text-gray-900 px-6 py-3 rounded-lg font-semibold flex items-center gap-2 justify-center transition-colors"
                   >
                     <Play size={20} />
                     See How It Works
@@ -149,7 +149,7 @@ export default function HeroSection() {
 
                     {/* Zoom overlay hint */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 rounded-2xl transition-all duration-300 flex items-center justify-center">
-                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 backdrop-blur-sm rounded-full p-3">
+                      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gray-800/90 backdrop-blur-sm rounded-full p-3">
                         <ZoomIn size={24} className="text-gray-800" />
                       </div>
                     </div>

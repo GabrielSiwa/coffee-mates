@@ -139,7 +139,7 @@ export default function TechStackSection() {
           </AnimateOnScroll>
 
           <AnimateOnScroll animation="slideUp" delay={0.2}>
-            <p className="text-xl text-gray-600 dark:text-gray-100 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-2xl mx-auto">
               Built with modern technologies for reliability, performance, and
               scalability
             </p>
@@ -171,7 +171,7 @@ export default function TechStackSection() {
                   {category.technologies.map((tech, techIdx) => (
                     <motion.div
                       key={techIdx}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-xl bg-gray-700/50 hover:bg-gray-700 transition-colors"
                       whileHover={{ x: 4 }}
                     >
                       <Tooltip content={tech.desc} position="top">
@@ -181,7 +181,7 @@ export default function TechStackSection() {
                       </Tooltip>
 
                       <div>
-                        <p className="font-semibold text-gray-800 dark:text-white text-sm">
+                        <p className="font-semibold text-white text-sm">
                           {tech.name}
                         </p>
                       </div>
