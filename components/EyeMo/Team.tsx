@@ -85,7 +85,6 @@ export default function EyemoTeam() {
             eye-tracking solutions.
           </motion.p>
         </div>
-
         {/* Team Members Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {teamMembers.slice(0, 3).map((member, index) => (
@@ -118,7 +117,6 @@ export default function EyemoTeam() {
             </motion.div>
           ))}
         </div>
-
         {/* Second Row */}
         <div className="grid md:grid-cols-2 gap-8 mb-16 max-w-4xl mx-auto">
           {teamMembers.slice(3).map((member, index) => (
@@ -151,8 +149,7 @@ export default function EyemoTeam() {
             </motion.div>
           ))}
         </div>
-
-        {/* Team Mission */}
+        {/* Team Mission
         <motion.div
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
@@ -198,8 +195,7 @@ export default function EyemoTeam() {
               </p>
             </div>
           </div>
-        </motion.div>
-
+        </motion.div> */}
         {/* Research & Development */}
         <motion.div
           initial={{ y: 30, opacity: 0 }}

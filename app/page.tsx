@@ -3,16 +3,15 @@
 import { useState } from "react";
 import FloatingNav from "@/components/Navbar";
 
-// Import your existing components
+// POTS
 import POTSTeamSection from "@/components/Pots/Team";
-import ProblemSection from "@/components/Pots/Problem";
-import SolutionSection from "@/components/Pots/Solution";
-import TechStackSection from "@/components/Pots/TechStack";
-import HeroSection from "@/components/Pots/Hero";
-
-import DemoSection from "@/components/Pots/Demo";
-
-// // You'll need to create Eyemo versions
+import POTSProblemSection from "@/components/Pots/Problem";
+import POTSSolutionSection from "@/components/Pots/Solution";
+import POTSTechStackSection from "@/components/Pots/TechStack";
+import POTSHeroSection from "@/components/Pots/Hero";
+import POTSDemoSection from "@/components/Pots/Demo";
+import POTSFooter from "@/components/Pots/Footer";
+// EyeMo
 import EyemoHero from "@/components/EyeMo/Hero";
 import EyemoProblem from "@/components/EyeMo/Problem";
 import EyemoSolution from "@/components/EyeMo/Solution";
@@ -39,11 +38,12 @@ export default function Home() {
       {currentProject === "pots" && (
         <>
           <POTSTeamSection />
-          <HeroSection />
-          <ProblemSection />
-          <SolutionSection />
-          <TechStackSection />
-          <DemoSection />
+          <POTSHeroSection />
+          <POTSProblemSection />
+          <POTSSolutionSection />
+          <POTSTechStackSection />
+          <POTSDemoSection />
+          <POTSFooter />
         </>
       )}
 
