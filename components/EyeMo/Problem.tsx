@@ -34,7 +34,7 @@ export default function EyemoProblem() {
   return (
     <section
       id="problem"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-gray-800"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-eyemo-primary-900 to-eyemo-primary-800 border-b border-gray-700"
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
@@ -43,7 +43,7 @@ export default function EyemoProblem() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-4 py-2 mb-4"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4"
           >
             <AlertTriangle className="w-5 h-5 text-red-400" />
             <span className="text-red-400 font-medium">The Problem</span>
@@ -53,7 +53,7 @@ export default function EyemoProblem() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-6"
+            className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight"
           >
             Current Accessibility Tool Limitations
           </motion.h2>

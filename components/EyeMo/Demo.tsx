@@ -37,7 +37,7 @@ export default function EyemoDemo() {
   return (
     <section
       id="demo"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-gray-900"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-gray-900 border-b border-gray-700"
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
@@ -46,7 +46,7 @@ export default function EyemoDemo() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-full px-4 py-2 mb-4"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4"
           >
             <Play className="w-5 h-5 text-purple-400" />
             <span className="text-purple-400 font-medium">Live Demo</span>
@@ -56,7 +56,7 @@ export default function EyemoDemo() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-6"
+            className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight"
           >
             See EyeMo in Action
           </motion.h2>
@@ -82,10 +82,10 @@ export default function EyemoDemo() {
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
               onClick={() => setActiveDemo(index)}
-              className={`p-6 rounded-xl border transition-all duration-300 ${
+              className={`p-6 rounded-xl transition-all duration-300 ${
                 activeDemo === index
-                  ? "bg-purple-500/20 border-purple-500 text-white"
-                  : "bg-gray-800/50 border-gray-700 text-gray-400 hover:border-purple-500/50"
+                  ? "bg-purple-500/20 text-white border border-purple-500"
+                  : "bg-gray-800/50 text-gray-400 hover:border-purple-500/50"
               }`}
             >
               <div

@@ -49,7 +49,7 @@ export default function EyemoTeam() {
   return (
     <section
       id="team"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-black"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-eyemo-gradient-hero border-b border-gray-700"
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
@@ -58,24 +58,21 @@ export default function EyemoTeam() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2  px-4 py-2 mb-4"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4"
           >
-            <Image
-              src="/images/coffee_shop_logo.png"
-              alt="Coffee Mates Logo"
-              width={192}
-              height={192}
-              className="object-cover w-full h-full rounded-full"
-            />
+            <Users className="w-5 h-5 text-eyemo-secondary" />
+            <span className="text-eyemo-secondary font-medium">Our Team</span>
           </motion.div>
 
           <motion.h2
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-6"
+            className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight"
           >
-            The Team Behind EyeMo
+            The Team Behind 
+            
+            EyeMo
           </motion.h2>
 
           <motion.p
@@ -98,10 +95,10 @@ export default function EyemoTeam() {
               initial={{ y: 30, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-purple-500/30 transition-all duration-300 group"
+              className="bg-eyemo-primary-800/50 backdrop-blur-sm border border-eyemo-primary/20 rounded-2xl p-8 hover:border-eyemo-primary transition-all duration-300 group"
             >
               <div className="text-center">
-                <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 bg-gradient-to-r from-purple-500 to-blue-500 p-1">
+                <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 bg-eyemo-gradient-primary p-1">
                   {!imageErrors.has(member.name) ? (
                     <Image
                       src={`/images/${member.profile}`}
@@ -112,7 +109,7 @@ export default function EyemoTeam() {
                       onError={() => handleImageError(member.name)}
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
+                    <div className="w-full h-full bg-eyemo-gradient-primary rounded-full flex items-center justify-center">
                       <span className="text-white text-2xl font-bold">
                         {member.name
                           .split(" ")
@@ -127,13 +124,13 @@ export default function EyemoTeam() {
                   {member.name}
                 </h3>
 
-                {/* Social Links - Same as POTS */}
+                {/* Social Links */}
                 <div className="flex justify-center gap-3 pt-4">
                   <a
                     href={`https://linkedin.com/in/${member.linkedinHandle}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-gray-200 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
+                    className="p-2 bg-gray-200 text-navy rounded-lg hover:bg-navy/20 transition-colors"
                   >
                     <FaLinkedin size={32} />
                   </a>
@@ -159,10 +156,10 @@ export default function EyemoTeam() {
               initial={{ y: 30, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-purple-500/30 transition-all duration-300 group"
+              className="bg-eyemo-primary-800/50 backdrop-blur-sm border border-eyemo-primary/20 rounded-2xl p-8 hover:border-eyemo-primary transition-all duration-300 group"
             >
               <div className="text-center">
-                <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 bg-gradient-to-r from-purple-500 to-blue-500 p-1">
+                <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 bg-eyemo-gradient-primary p-1">
                   {!imageErrors.has(member.name) ? (
                     <Image
                       src={`/images/${member.profile}`}
@@ -173,7 +170,7 @@ export default function EyemoTeam() {
                       onError={() => handleImageError(member.name)}
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
+                    <div className="w-full h-full bg-eyemo-gradient-primary rounded-full flex items-center justify-center">
                       <span className="text-white text-2xl font-bold">
                         {member.name
                           .split(" ")
@@ -188,13 +185,13 @@ export default function EyemoTeam() {
                   {member.name}
                 </h3>
 
-                {/* Social Links - Same as POTS */}
+                {/* Social Links */}
                 <div className="flex justify-center gap-3 pt-4">
                   <a
                     href={`https://linkedin.com/in/${member.linkedinHandle}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-gray-200 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
+                    className="p-2 bg-gray-200 text-navy rounded-lg hover:bg-navy/20 transition-colors"
                   >
                     <FaLinkedin size={32} />
                   </a>
@@ -217,7 +214,7 @@ export default function EyemoTeam() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-16 bg-gray-800/30 backdrop-blur-sm border border-gray-700 rounded-2xl p-8"
+          className="mt-16 bg-eyemo-gradient-card backdrop-blur-sm rounded-2xl p-8"
         >
           <h3 className="text-2xl font-bold text-white text-center mb-8">
             Research & Development Focus
@@ -226,7 +223,7 @@ export default function EyemoTeam() {
           <div className="grid md:grid-cols-2 gap-8">
             <div>
               <h4 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                <Brain className="w-5 h-5 text-purple-400" />
+                <Brain className="w-5 h-5 text-eyemo-secondary" />
                 Azure Integration
               </h4>
               <ul className="space-y-2 text-gray-400">
@@ -239,7 +236,7 @@ export default function EyemoTeam() {
 
             <div>
               <h4 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                <Code className="w-5 h-5 text-blue-400" />
+                <Code className="w-5 h-5 text-eyemo-primary" />
                 Mobile Development
               </h4>
               <ul className="space-y-2 text-gray-400">

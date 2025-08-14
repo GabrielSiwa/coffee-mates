@@ -8,12 +8,12 @@ export default function EyemoHero() {
   return (
     <section
       id="hero"
-      className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 relative overflow-hidden"
+      className="min-h-screen bg-eyemo-gradient-hero relative overflow-hidden border-b border-gray-700"
     >
       {/* Background Effects */}
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-eyemo-primary/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-eyemo-secondary/20 rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col items-center justify-center min-h-screen text-center">
@@ -24,7 +24,10 @@ export default function EyemoHero() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-8"
         >
-          <div className="w-24 h-24 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center shadow-2xl p-2">
+          <div
+            className="w-24 h-24 bg-eyemo-gradient-primary rounded-full flex items-center justify-center p-2 shadow-2xl"
+            style={{ boxShadow: "var(--eyemo-shadow-glow)" }}
+          >
             <Image
               src="/images/eyemo-logo.png"
               alt="EyeMo Logo"
@@ -40,7 +43,7 @@ export default function EyemoHero() {
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent mb-6"
+          className="text-6xl md:text-8xl font-bold text-eyemo-gradient mb-6"
         >
           EyeMo
         </motion.h1>

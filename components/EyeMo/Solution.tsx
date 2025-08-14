@@ -40,7 +40,7 @@ export default function EyemoSolution() {
   return (
     <section
       id="solution"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-800 to-gray-900"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-eyemo-primary-800 to-eyemo-primary-900 border-b border-gray-700"
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
@@ -49,17 +49,19 @@ export default function EyemoSolution() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/20 rounded-full px-4 py-2 mb-4"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4"
           >
-            <Lightbulb className="w-5 h-5 text-green-400" />
-            <span className="text-green-400 font-medium">Our Solution</span>
+            <Lightbulb className="w-5 h-5 text-eyemo-secondary" />
+            <span className="text-eyemo-secondary font-medium">
+              Our Solution
+            </span>
           </motion.div>
 
           <motion.h2
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-6"
+            className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight"
           >
             EyeMo: AI-Powered Voice-Controlled Mobile App
           </motion.h2>
@@ -81,9 +83,9 @@ export default function EyemoSolution() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-sm border border-purple-500/20 rounded-3xl p-12 mb-16 text-center"
+          className="bg-eyemo-gradient-card backdrop-blur-sm rounded-3xl p-12 mb-16 text-center opacity-30"
         >
-          <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-8">
+          <div className="w-20 h-20 bg-eyemo-gradient-primary rounded-full flex items-center justify-center mx-auto mb-8">
             <Eye className="w-10 h-10 text-white" />
           </div>
           <h3 className="text-2xl font-bold text-white mb-4">
@@ -96,22 +98,50 @@ export default function EyemoSolution() {
           </p>
         </motion.div>
 
-        {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
-          {features.map((feature, index) => (
+        {/* Features Grid - First Row (3 features) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-8">
+          {features.slice(0, 3).map((feature, index) => (
             <motion.div
               key={index}
               initial={{ y: 30, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-purple-500/30 transition-all duration-300 group"
+              className="bg-eyemo-primary-800 opacity-50 backdrop-blur-sm border border-eyemo-primary/20 rounded-2xl p-8 hover:border-eyemo-primary hover:opacity-30 transition-all duration-300 group"
             >
-              <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <feature.icon className="w-6 h-6 text-white" />
+              <div className="flex items-center gap-4 mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 bg-eyemo-gradient-primary rounded-xl flex items-center justify-center">
+                  <feature.icon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold text-white">
+                  {feature.title}
+                </h3>
               </div>
-              <h3 className="text-xl font-semibold text-white mb-4">
-                {feature.title}
-              </h3>
+
+              <p className="text-gray-400 leading-relaxed">
+                {feature.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Features Grid - Second Row (2 features, centered) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16 max-w-4xl mx-auto">
+          {features.slice(3).map((feature, index) => (
+            <motion.div
+              key={index + 3}
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="bg-eyemo-primary-800 opacity-50 backdrop-blur-sm border border-eyemo-primary/20 rounded-2xl p-8 hover:border-eyemo-primary hover:opacity-30 transition-all duration-300 group"
+            >
+              <div className="flex items-center gap-4 mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-12 h-12 bg-eyemo-gradient-primary rounded-xl flex items-center justify-center">
+                  <feature.icon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold text-white">
+                  {feature.title}
+                </h3>
+              </div>
               <p className="text-gray-400 leading-relaxed">
                 {feature.description}
               </p>
@@ -124,7 +154,7 @@ export default function EyemoSolution() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="bg-gradient-to-r from-blue-900/30 to-purple-900/30 backdrop-blur-sm border border-blue-500/20 rounded-3xl p-12"
+          className="bg-gradient-to-r from-blue-900/30 to-purple-900/30 backdrop-blur-sm rounded-3xl p-12"
         >
           <h3 className="text-3xl font-bold text-white text-center mb-12">
             How EyeMo Works

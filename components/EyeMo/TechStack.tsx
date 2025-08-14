@@ -102,7 +102,7 @@ export default function EyemoTechStack() {
   return (
     <section
       id="tech-stack"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-black"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-black border-b border-gray-700"
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
@@ -111,7 +111,7 @@ export default function EyemoTechStack() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-2 mb-4"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4"
           >
             <Code className="w-5 h-5 text-blue-400" />
             <span className="text-blue-400 font-medium">Technology Stack</span>
@@ -121,7 +121,7 @@ export default function EyemoTechStack() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-6"
+            className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight"
           >
             Cutting-Edge Technology
           </motion.h2>
@@ -146,7 +146,7 @@ export default function EyemoTechStack() {
               initial={{ y: 30, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-purple-500/30 transition-all duration-300"
+              className="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 hover:bg-gray-800/70 transition-all duration-300"
             >
               <div className="flex items-center gap-4 mb-6">
                 <div
@@ -181,7 +181,7 @@ export default function EyemoTechStack() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-16 bg-gray-800/30 backdrop-blur-sm border border-gray-700 rounded-2xl p-8"
+          className="mt-16 bg-gray-800/30 backdrop-blur-sm rounded-2xl p-8"
         >
           <h3 className="text-2xl font-bold text-white text-center mb-8">
             System Architecture
