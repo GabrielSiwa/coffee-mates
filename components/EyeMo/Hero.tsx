@@ -5,7 +5,10 @@ import { Eye, ArrowDown } from "lucide-react";
 
 export default function EyemoHero() {
   return (
-    <section id="hero" className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 relative overflow-hidden">
+    <section
+      id="hero"
+      className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 relative overflow-hidden"
+    >
       {/* Background Effects */}
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl animate-pulse" />
@@ -42,7 +45,7 @@ export default function EyemoHero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-xl md:text-2xl text-gray-300 max-w-3xl mb-8"
         >
-          Revolutionary eye-tracking technology for enhanced accessibility and user interaction
+          AI-Powered Voice-Controlled Mobile App for Visual Accessibility
         </motion.p>
 
         {/* Description */}
@@ -52,7 +55,9 @@ export default function EyemoHero() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="text-lg text-gray-400 max-w-2xl mb-12"
         >
-          Empowering users with advanced eye-tracking capabilities for seamless computer interaction and accessibility solutions.
+          Empowering individuals with visual impairments to read printed text,
+          understand their surroundings, and identify their location—completely
+          hands-free using Azure Cognitive Services.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -63,10 +68,10 @@ export default function EyemoHero() {
           className="flex flex-col sm:flex-row gap-4 mb-16"
         >
           <button className="px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-200">
-            Explore Features
+            Try EyeMo Demo
           </button>
           <button className="px-8 py-4 border border-purple-400 text-purple-300 font-semibold rounded-xl hover:bg-purple-500/10 transition-all duration-200">
-            Watch Demo
+            Learn More
           </button>
         </motion.div>
 

@@ -12,30 +12,33 @@ export default function EyemoDemo() {
       icon: Eye,
       title: "Gaze Tracking",
       description: "Real-time eye movement detection and cursor control",
-      demoVideo: "/demo/eyemo-gaze-tracking.mp4"
+      demoVideo: "/demo/eyemo-gaze-tracking.mp4",
     },
     {
       icon: MousePointer,
       title: "Click & Select",
       description: "Eye-based clicking and selection mechanisms",
-      demoVideo: "/demo/eyemo-click-select.mp4"
+      demoVideo: "/demo/eyemo-click-select.mp4",
     },
     {
       icon: Settings,
       title: "Calibration",
       description: "Personalized setup for optimal tracking accuracy",
-      demoVideo: "/demo/eyemo-calibration.mp4"
+      demoVideo: "/demo/eyemo-calibration.mp4",
     },
     {
       icon: Zap,
       title: "Accessibility Features",
       description: "Enhanced interaction for users with different abilities",
-      demoVideo: "/demo/eyemo-accessibility.mp4"
+      demoVideo: "/demo/eyemo-accessibility.mp4",
     },
   ];
 
   return (
-    <section id="demo" className="py-20 bg-gradient-to-b from-black to-gray-900">
+    <section
+      id="demo"
+      className="py-20 bg-gradient-to-b from-black to-gray-900"
+    >
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-16">
@@ -64,8 +67,9 @@ export default function EyemoDemo() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl text-gray-300 max-w-3xl mx-auto"
           >
-            Experience the power of eye-tracking technology with our interactive demonstrations 
-            showcasing real-world applications and accessibility features.
+            Experience the power of eye-tracking technology with our interactive
+            demonstrations showcasing real-world applications and accessibility
+            features.
           </motion.p>
         </div>
 
@@ -84,11 +88,13 @@ export default function EyemoDemo() {
                   : "bg-gray-800/50 border-gray-700 text-gray-400 hover:border-purple-500/50"
               }`}
             >
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 ${
-                activeDemo === index
-                  ? "bg-gradient-to-r from-purple-500 to-blue-500"
-                  : "bg-gray-700"
-              }`}>
+              <div
+                className={`w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 ${
+                  activeDemo === index
+                    ? "bg-gradient-to-r from-purple-500 to-blue-500"
+                    : "bg-gray-700"
+                }`}
+              >
                 <feature.icon className="w-6 h-6 text-white" />
               </div>
               <h3 className="font-semibold mb-2">{feature.title}</h3>
@@ -140,9 +146,12 @@ export default function EyemoDemo() {
             <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-6">
               <Eye className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-white mb-4">Precision Tracking</h3>
+            <h3 className="text-xl font-bold text-white mb-4">
+              Precision Tracking
+            </h3>
             <p className="text-gray-400">
-              Sub-degree accuracy for precise cursor control and natural interaction.
+              Sub-degree accuracy for precise cursor control and natural
+              interaction.
             </p>
           </motion.div>
 
@@ -155,9 +164,12 @@ export default function EyemoDemo() {
             <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
               <Zap className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-white mb-4">Real-time Response</h3>
+            <h3 className="text-xl font-bold text-white mb-4">
+              Real-time Response
+            </h3>
             <p className="text-gray-400">
-              Ultra-low latency processing for seamless and responsive interactions.
+              Ultra-low latency processing for seamless and responsive
+              interactions.
             </p>
           </motion.div>
 
@@ -172,7 +184,8 @@ export default function EyemoDemo() {
             </div>
             <h3 className="text-xl font-bold text-white mb-4">Easy Setup</h3>
             <p className="text-gray-400">
-              Quick calibration process that adapts to individual eye characteristics.
+              Quick calibration process that adapts to individual eye
+              characteristics.
             </p>
           </motion.div>
         </div>
@@ -184,7 +197,9 @@ export default function EyemoDemo() {
           transition={{ duration: 0.8, delay: 0.5 }}
           className="text-center"
         >
-          <h3 className="text-2xl font-bold text-white mb-6">Ready to Try EyeMo?</h3>
+          <h3 className="text-2xl font-bold text-white mb-6">
+            Ready to Try EyeMo?
+          </h3>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-200">
               Download Beta

@@ -4,7 +4,12 @@ import { useState } from "react";
 import FloatingNav from "@/components/Navbar";
 
 // Import your existing components
-import TeamSection from "@/components/Pots/Team";
+import POTSTeamSection from "@/components/Pots/Team";
+import ProblemSection from "@/components/Pots/Problem";
+import SolutionSection from "@/components/Pots/Solution";
+import TechStackSection from "@/components/Pots/TechStack";
+import HeroSection from "@/components/Pots/Hero";
+
 import DemoSection from "@/components/Pots/Demo";
 
 // // You'll need to create Eyemo versions
@@ -29,33 +34,27 @@ export default function Home() {
       />
 
       {/* Shared sections that appear in both projects */}
-      <TeamSection />
 
       {/* Project-specific content */}
       {currentProject === "pots" && (
         <>
-          <section id="hero">{/* Your existing POTS hero content */}</section>
-          <section id="problem">
-            {/* Your existing POTS problem content */}
-          </section>
-          <section id="solution">
-            {/* Your existing POTS solution content */}
-          </section>
-          <section id="tech-stack">
-            {/* Your existing POTS tech stack */}
-          </section>
+          <POTSTeamSection />
+          <HeroSection />
+          <ProblemSection />
+          <SolutionSection />
+          <TechStackSection />
           <DemoSection />
         </>
       )}
 
       {currentProject === "eyemo" && (
         <>
+          <EyemoTeam />
           <EyemoHero />
           <EyemoProblem />
           <EyemoSolution />
           <EyemoTechStack />
           <EyemoDemo />
-          <EyemoTeam />
           <EyemoFooter />
         </>
       )}

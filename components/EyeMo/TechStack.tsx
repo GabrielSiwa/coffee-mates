@@ -1,61 +1,110 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code, Cpu, Eye, Brain, Zap, Monitor, Target } from "lucide-react";
+import {
+  Code,
+  Cpu,
+  Eye,
+  Brain,
+  Zap,
+  Monitor,
+  Target,
+  Smartphone,
+  Volume2,
+} from "lucide-react";
 
 export default function EyemoTechStack() {
   const technologies = [
     {
-      category: "Computer Vision",
-      icon: Eye,
+      category: "Azure Cognitive Services",
+      icon: Brain,
       color: "from-blue-500 to-cyan-500",
       technologies: [
-        { name: "OpenCV", description: "Advanced computer vision library for image processing" },
-        { name: "MediaPipe", description: "Google's framework for multimodal perception" },
-        { name: "TensorFlow", description: "Machine learning platform for eye tracking models" },
+        {
+          name: "Azure Computer Vision",
+          description: "OCR for text extraction and scene analysis",
+        },
+        {
+          name: "Azure Speech Services",
+          description: "Speech-to-Text and Text-to-Speech capabilities",
+        },
+        {
+          name: "Azure Location Services",
+          description: "GPS coordinate to location name conversion",
+        },
       ],
     },
     {
-      category: "Machine Learning",
-      icon: Brain,
+      category: "Mobile Development",
+      icon: Monitor,
       color: "from-purple-500 to-pink-500",
       technologies: [
-        { name: "PyTorch", description: "Deep learning framework for neural networks" },
-        { name: "Scikit-learn", description: "Machine learning algorithms and utilities" },
-        { name: "NumPy", description: "Numerical computing and array processing" },
+        {
+          name: "React Native (Expo)",
+          description: "Cross-platform mobile app development framework",
+        },
+        {
+          name: "expo-av",
+          description: "Audio and video playback for speech output",
+        },
+        {
+          name: "Mobile Sensors",
+          description: "Camera, microphone, and GPS integration",
+        },
       ],
     },
     {
-      category: "Real-time Processing",
+      category: "AI Integration",
       icon: Zap,
       color: "from-yellow-500 to-orange-500",
       technologies: [
-        { name: "WebRTC", description: "Real-time communication for camera access" },
-        { name: "WebGL", description: "Hardware-accelerated graphics rendering" },
-        { name: "Web Workers", description: "Background processing for performance" },
+        {
+          name: "REST API Integration",
+          description: "Secure communication with Azure services",
+        },
+        {
+          name: "Real-time Processing",
+          description: "Immediate OCR and object recognition",
+        },
+        {
+          name: "SSML Formatting",
+          description: "High-quality, configurable speech output",
+        },
       ],
     },
     {
-      category: "User Interface",
-      icon: Monitor,
+      category: "Accessibility Features",
+      icon: Eye,
       color: "from-green-500 to-teal-500",
       technologies: [
-        { name: "React", description: "Modern frontend framework for UI development" },
-        { name: "TypeScript", description: "Type-safe JavaScript for reliable code" },
-        { name: "Tailwind CSS", description: "Utility-first CSS framework for styling" },
+        {
+          name: "Gesture Control",
+          description: "Shake-to-activate functionality",
+        },
+        {
+          name: "Voice Commands",
+          description: "Hands-free voice-only interface",
+        },
+        {
+          name: "Haptic Feedback",
+          description: "Tactile confirmations and prompts",
+        },
       ],
     },
   ];
 
   const specs = [
-    { label: "Tracking Accuracy", value: "±0.5°", icon: Target },
-    { label: "Latency", value: "<16ms", icon: Zap },
-    { label: "Frame Rate", value: "60 FPS", icon: Monitor },
-    { label: "Calibration Time", value: "~30s", icon: Eye },
+    { label: "Response Time", value: "Real-time", icon: Zap },
+    { label: "Platform Support", value: "iOS & Android", icon: Monitor },
+    { label: "Voice Languages", value: "Multiple", icon: Brain },
+    { label: "Internet Required", value: "Yes", icon: Target },
   ];
 
   return (
-    <section id="tech-stack" className="py-20 bg-gradient-to-b from-gray-900 to-black">
+    <section
+      id="tech-stack"
+      className="py-20 bg-gradient-to-b from-gray-900 to-black"
+    >
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-16">
@@ -84,8 +133,9 @@ export default function EyemoTechStack() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl text-gray-300 max-w-3xl mx-auto"
           >
-            EyeMo leverages state-of-the-art technologies in computer vision, machine learning, 
-            and real-time processing to deliver precise eye-tracking capabilities.
+            EyeMo leverages Microsoft Azure Cognitive Services, React Native,
+            and mobile device capabilities to deliver a fully accessible,
+            voice-controlled mobile experience.
           </motion.p>
         </div>
 
@@ -100,16 +150,25 @@ export default function EyemoTechStack() {
               className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-purple-500/30 transition-all duration-300"
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-xl flex items-center justify-center`}>
+                <div
+                  className={`w-12 h-12 bg-gradient-to-r ${category.color} rounded-xl flex items-center justify-center`}
+                >
                   <category.icon className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-2xl font-bold text-white">{category.category}</h3>
+                <h3 className="text-2xl font-bold text-white">
+                  {category.category}
+                </h3>
               </div>
 
               <div className="space-y-4">
                 {category.technologies.map((tech, techIndex) => (
-                  <div key={techIndex} className="border-l-2 border-gray-600 pl-4">
-                    <h4 className="text-lg font-semibold text-white mb-1">{tech.name}</h4>
+                  <div
+                    key={techIndex}
+                    className="border-l-2 border-gray-600 pl-4"
+                  >
+                    <h4 className="text-lg font-semibold text-white mb-1">
+                      {tech.name}
+                    </h4>
                     <p className="text-gray-400 text-sm">{tech.description}</p>
                   </div>
                 ))}
@@ -118,30 +177,6 @@ export default function EyemoTechStack() {
           ))}
         </div>
 
-        {/* Performance Specifications */}
-        <motion.div
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-sm border border-purple-500/20 rounded-3xl p-12"
-        >
-          <h3 className="text-3xl font-bold text-white text-center mb-12">Performance Specifications</h3>
-          
-          <div className="grid md:grid-cols-4 gap-8">
-            {specs.map((spec, index) => (
-              <div key={index} className="text-center">
-                <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Cpu className="w-8 h-8 text-white" />
-                </div>
-                <div className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
-                  {spec.value}
-                </div>
-                <div className="text-gray-300 font-medium">{spec.label}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
         {/* Architecture Overview */}
         <motion.div
           initial={{ y: 30, opacity: 0 }}
@@ -149,31 +184,45 @@ export default function EyemoTechStack() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="mt-16 bg-gray-800/30 backdrop-blur-sm border border-gray-700 rounded-2xl p-8"
         >
-          <h3 className="text-2xl font-bold text-white text-center mb-8">System Architecture</h3>
-          
+          <h3 className="text-2xl font-bold text-white text-center mb-8">
+            System Architecture
+          </h3>
+
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="flex-1 text-center">
               <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Eye className="w-8 h-8 text-white" />
+                <Smartphone className="w-8 h-8 text-white" />
               </div>
-              <h4 className="text-lg font-semibold text-white mb-2">Camera Input</h4>
-              <p className="text-gray-400 text-sm">High-resolution webcam or specialized eye-tracking camera</p>
+              <h4 className="text-lg font-semibold text-white mb-2">
+                Mobile Input
+              </h4>
+              <p className="text-gray-400 text-sm">
+                Camera, microphone, and gesture sensors for data capture
+              </p>
             </div>
-            
+
             <div className="flex-1 text-center">
               <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Brain className="w-8 h-8 text-white" />
               </div>
-              <h4 className="text-lg font-semibold text-white mb-2">AI Processing</h4>
-              <p className="text-gray-400 text-sm">Machine learning models for gaze estimation and tracking</p>
+              <h4 className="text-lg font-semibold text-white mb-2">
+                Azure Processing
+              </h4>
+              <p className="text-gray-400 text-sm">
+                Cloud-based AI services for vision and speech processing
+              </p>
             </div>
-            
+
             <div className="flex-1 text-center">
               <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Monitor className="w-8 h-8 text-white" />
+                <Volume2 className="w-8 h-8 text-white" />
               </div>
-              <h4 className="text-lg font-semibold text-white mb-2">Interface Control</h4>
-              <p className="text-gray-400 text-sm">Real-time cursor control and interaction commands</p>
+              <h4 className="text-lg font-semibold text-white mb-2">
+                Audio Output
+              </h4>
+              <p className="text-gray-400 text-sm">
+                High-quality speech synthesis and haptic feedback
+              </p>
             </div>
           </div>
         </motion.div>
