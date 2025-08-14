@@ -49,6 +49,14 @@ const demoImages = [
     description: "Ensuring safe and compliant content delivery",
     device: "desktop",
   },
+  {
+    id: 5,
+    src: "/demo/update-order-demo.mp4",
+    alt: "Order Update Interface",
+    title: "Order Update",
+    description: "Update orders with real-time information",
+    device: "desktop",
+  },
 ];
 
 // Fallback placeholder component
@@ -133,9 +141,9 @@ export default function DemoSection() {
               </p> */}
             </AnimateOnScroll>
           </div>
-          {/* Demo Grid */}
+          {/* Demo Grid - First 4 items */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-            {demoImages.map((image, index) => (
+            {demoImages.slice(0, 4).map((image, index) => (
               <AnimateOnScroll
                 key={image.id}
                 animation="slideUp"
@@ -159,25 +167,11 @@ export default function DemoSection() {
                           src={image.src}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           muted
-                          loop
                           playsInline
                           onError={() => handleImageError(image.id)}
                           onMouseEnter={(e) => e.currentTarget.play()}
                           onMouseLeave={(e) => e.currentTarget.pause()}
                         />
-
-                        {/* Overlay
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <div className="absolute bottom-4 left-4 right-4">
-                            <button
-                              onClick={() => openLightbox(image.id)}
-                              className="flex items-center gap-2 px-4 py-2 bg-orange text-white rounded-lg font-medium hover:bg-orange/90 transition-colors"
-                            >
-                              <MousePointer size={16} />
-                              View Demo
-                            </button>
-                          </div>
-                        </div> */}
 
                         {/* Device Indicator */}
                         <div className="absolute top-4 right-4 text-white">
@@ -216,22 +210,91 @@ export default function DemoSection() {
               </AnimateOnScroll>
             ))}
           </div>
-          {/* <AnimateOnScroll animation="fadeIn" delay={0.4}>
-            {/* <div className="text-center">
+
+          {/* Centered 5th Demo Item */}
+          <div className="flex justify-center mb-12">
+            <AnimateOnScroll animation="slideUp" delay={0.4}>
+              <motion.div
+                className="group relative bg-gray-800 rounded-xl shadow-lg overflow-hidden border border-gray-700 hover:shadow-xl transition-all duration-300 w-full max-w-md"
+                whileHover={{ y: -5 }}
+              >
+                {/* Image Container */}
+                <div className="relative h-56 overflow-hidden">
+                  {imageErrors.has(5) ? (
+                    <DemoPlaceholder
+                      title={demoImages[4].title}
+                      description={demoImages[4].description}
+                      device={demoImages[4].device}
+                    />
+                  ) : (
+                    <>
+                      <video
+                        src={demoImages[4].src}
+                        className="w-1080 h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        muted
+                        playsInline
+                        onError={() => handleImageError(5)}
+                        onMouseEnter={(e) => e.currentTarget.play()}
+                        onMouseLeave={(e) => e.currentTarget.pause()}
+                      />
+
+                      {/* Device Indicator */}
+                      <div className="absolute top-4 right-4 text-white">
+                        <Monitor size={20} />
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {/* Content */}
+                <div className="p-3">
+                  <h3 className="text-lg font-bold text-white mb-1">
+                    {demoImages[4].title}
+                  </h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                    {demoImages[4].description}
+                  </p>
+
+                  {!imageErrors.has(5) && (
+                    <button
+                      onClick={() => openLightbox(5)}
+                      className="inline-flex items-center gap-2 text-orange hover:text-orange/80 font-medium transition-colors"
+                    >
+                      <Play size={16} />
+                      Launch Demo
+                    </button>
+                  )}
+                </div>
+              </motion.div>
+            </AnimateOnScroll>
+          </div>
+
+          {/* Full Demo Section */}
+          <AnimateOnScroll animation="fadeIn" delay={0.4}>
+            <div className="text-center">
               <div className="bg-gradient-to-r from-navy to-orange p-8 rounded-xl text-white">
                 <h3 className="text-2xl font-bold mb-4">
-                  Ready to Experience POTS?
+                  Want to See the Complete System?
                 </h3>
                 <p className="text-white/80 mb-6 max-w-2xl mx-auto">
-                  Contact us to schedule a live demonstration and see how our
-                  pharmacy order tracking system can transform your operations.
+                  Access our comprehensive demo showcasing the full POTS
+                  experience, including detailed workflows, advanced features,
+                  and complete user journeys.
                 </p>
-                <button className="bg-gray-800 text-orange px-8 py-3 rounded-lg font-semibold hover:bg-gray-700 transition-colors">
-                  Schedule Live Demo
-                </button>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <a
+                    href="https://drive.google.com/file/d/1pCVGkfGAhbcDpvzAsYjBE6xmcYPhl00_/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-white text-navy px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                  >
+                    <Play size={20} />
+                    View Full Demo
+                  </a>
+                </div>
               </div>
-            </div> */}
-          {/* </AnimateOnScroll> */}
+            </div>
+          </AnimateOnScroll>
         </div>
       </section>
 
@@ -276,9 +339,12 @@ export default function DemoSection() {
                   src={selectedImageData.src}
                   className="w-full h-auto max-h-[60vh] object-contain"
                   controls
-                  muted
-                  loop
+                  autoPlay
+                  loop={false}
                   playsInline
+                  onEnded={() => {
+                    setTimeout(() => navigateImage("next"), 1000); // 1 second delay
+                  }}
                 />
 
                 {/* Navigation */}

@@ -148,7 +148,11 @@ export default function ProblemSection() {
           </div>
         </div>
         {/* Problem Cards */}
+
         <div className="max-w-4xl mx-auto mb-16">
+          <div className="text-center mb-8 text-3xlw space-x-5">
+            <span>Disadvantages</span>
+          </div>
           <div className="relative">
             {/* Problem Cards connecting line - visible on all screen sizes */}
             <AnimateOnScroll animation="slideLeft" delay={1.2}>
