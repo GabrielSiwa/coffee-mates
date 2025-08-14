@@ -27,7 +27,7 @@ export default function EyemoHero() {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col items-center justify-center min-h-screen text-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col items-center justify-center text-center mt-12">
         {/* Brand Badge */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
@@ -64,73 +64,73 @@ export default function EyemoHero() {
             through voice-controlled AI technology
           </p>
         </motion.div>
+      </div>
 
-        {/* Enhanced Video Placeholder */}
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="relative w-full max-w-5xl mx-auto mb-12 group"
-        >
-          <div className="absolute inset-0 bg-eyemo/10 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500 opacity-50 group-hover:opacity-100" />
+      {/* Fullscreen Video Placeholder - Outside container */}
+      <motion.div
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 1, delay: 0.4 }}
+        className="relative w-screen h-screen mb-12 group"
+      >
+        <div className="absolute inset-0 bg-eyemo/10 blur-xl group-hover:blur-2xl transition-all duration-500 opacity-50 group-hover:opacity-100" />
 
-          <div className="relative aspect-video bg-gray-800 rounded-3xl overflow-hidden border border-gray-700/50 shadow-2xl hover:border-eyemo/30 transition-all duration-500">
-            {/* Video Background with Pattern */}
-            <div className="absolute inset-0 bg-gray-800">
-              <div className="absolute inset-0 bg-eyemo/5"></div>
-              <div
-                className="absolute inset-0 opacity-10"
-                style={{
-                  backgroundImage: `radial-gradient(circle at 2px 2px, #0d8043 1px, transparent 0)`,
-                  backgroundSize: "30px 30px",
-                }}
-              />
-            </div>
+        <div className="relative w-full h-full bg-gray-800 overflow-hidden border-y border-gray-700/50 shadow-2xl hover:border-eyemo/30 transition-all duration-500">
+          {/* Video Background with Pattern */}
+          <div className="absolute inset-0 bg-gray-800">
+            <div className="absolute inset-0 bg-eyemo/5"></div>
+            <div
+              className="absolute inset-0 opacity-10"
+              style={{
+                backgroundImage: `radial-gradient(circle at 2px 2px, #0d8043 1px, transparent 0)`,
+                backgroundSize: "30px 30px",
+              }}
+            />
+          </div>
 
-            {/* Enhanced Play Button */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative w-24 h-24 bg-eyemo rounded-full flex items-center justify-center shadow-2xl hover:shadow-eyemo/30 transition-all duration-300 group"
-              >
-                <div className="absolute inset-0 bg-eyemo rounded-full animate-ping opacity-20" />
-                <Play
-                  className="w-10 h-10 text-white ml-1"
-                  fill="currentColor"
-                />
-              </motion.button>
-            </div>
+          {/* Enhanced Play Button */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative w-32 h-32 bg-eyemo rounded-full flex items-center justify-center shadow-2xl hover:shadow-eyemo/30 transition-all duration-300 group"
+            >
+              <div className="absolute inset-0 bg-eyemo rounded-full animate-ping opacity-20" />
+              <Play className="w-16 h-16 text-white ml-2" fill="currentColor" />
+            </motion.button>
+          </div>
 
-            {/* Enhanced Video Overlay */}
-            <div className="absolute bottom-6 left-6 right-6">
-              <div className="bg-black/60 backdrop-blur-lg rounded-2xl p-6 border border-gray-700/30">
-                <h3 className="text-white font-bold text-xl mb-2 flex items-center gap-2">
-                  <Eye className="w-5 h-5 text-eyemo" />
-                  EyeMo Demo: Voice-Controlled Accessibility
-                </h3>
-                <p className="text-gray-300 text-base">
-                  Experience how EyeMo transforms daily tasks through AI-powered
-                  voice commands
-                </p>
-              </div>
-            </div>
-
-            {/* Enhanced Duration Badge */}
-            <div className="absolute top-6 right-6">
-              <span className="bg-black/70 backdrop-blur-sm text-white px-4 py-2 rounded-xl text-sm font-semibold border border-gray-600/30">
-                3:45
-              </span>
+          {/* Enhanced Video Overlay */}
+          <div className="absolute bottom-8 left-8 right-8">
+            <div className="bg-black/60 backdrop-blur-lg rounded-2xl p-8 border border-gray-700/30">
+              <h3 className="text-white font-bold text-2xl mb-3 flex items-center gap-3">
+                <Eye className="w-6 h-6 text-eyemo" />
+                EyeMo Demo: Voice-Controlled Accessibility
+              </h3>
+              <p className="text-gray-300 text-lg">
+                Experience how EyeMo transforms daily tasks through AI-powered
+                voice commands
+              </p>
             </div>
           </div>
-        </motion.div>
 
+          {/* Enhanced Duration Badge */}
+          <div className="absolute top-8 right-8">
+            <span className="bg-black/70 backdrop-blur-sm text-white px-6 py-3 rounded-xl text-base font-semibold border border-gray-600/30">
+              3:45
+            </span>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Continue with the rest inside container */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         {/* Enhanced Key Features */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 max-w-5xl"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 max-w-5xl mx-auto"
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}

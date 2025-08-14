@@ -49,8 +49,8 @@ export default function Home() {
 
       {currentProject === "eyemo" && (
         <>
-          <EyemoTeam />
           <EyemoHero />
+          <EyemoTeam />
           <EyemoProblem />
           <EyemoSolution />
           <EyemoTechStack />
