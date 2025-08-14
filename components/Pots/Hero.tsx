@@ -13,7 +13,7 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
-import AnimateOnScroll from "./AnimateOnScroll";
+import AnimateOnScroll from "../AnimateOnScroll";
 import { useState } from "react";
 
 export default function HeroSection() {

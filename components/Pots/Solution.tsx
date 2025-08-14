@@ -15,7 +15,7 @@ import {
   ArrowRight,
   Play,
 } from "lucide-react";
-import AnimateOnScroll from "./AnimateOnScroll";
+import AnimateOnScroll from "../AnimateOnScroll";
 
 const solutions = [
   {

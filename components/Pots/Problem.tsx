@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { AlertTriangle, Clock, TrendingDown, AlertCircle } from "lucide-react";
-import AnimateOnScroll from "./AnimateOnScroll";
+import AnimateOnScroll from "../AnimateOnScroll";
 import { GiRotaryPhone } from "react-icons/gi";
 import { FaFax } from "react-icons/fa";
 import { MdFax } from "react-icons/md";

@@ -20,8 +20,8 @@ import {
   SiVercel,
 } from "react-icons/si";
 import { Code, Database, Cloud, Users as UsersIcon } from "lucide-react";
-import AnimateOnScroll from "./AnimateOnScroll";
-import Tooltip from "./Tooltip";
+import AnimateOnScroll from "../AnimateOnScroll";
+import Tooltip from "../Tooltip";
 import { VscAzure } from "react-icons/vsc";
 
 export default function TechStackSection() {

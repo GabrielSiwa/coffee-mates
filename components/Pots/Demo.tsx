@@ -13,7 +13,7 @@ import {
   Eye,
   MousePointer,
 } from "lucide-react";
-import AnimateOnScroll from "./AnimateOnScroll";
+import AnimateOnScroll from "../AnimateOnScroll";
 
 const demoImages = [
   {
