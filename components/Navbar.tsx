@@ -60,7 +60,6 @@ export default function FloatingNav({
   const [isMobile, setIsMobile] = useState(false);
   const [showProjectDropdown, setShowProjectDropdown] = useState(false);
 
-  // Ensure currentProject has a valid value, default to 'pots' if undefined
   const safeCurrentProject: ProjectKey = currentProject || "pots";
   const currentNavItems = projects[safeCurrentProject].navItems;
 
@@ -105,7 +104,7 @@ export default function FloatingNav({
       <motion.nav
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="fixed flex justify-center transform z-40 bg-[#03203d]/90 backdrop-blur-md rounded-b-2xl shadow-lg border border-[#03203d]/50 w-full py-2"
+        className="fixed flex justify-center transform z-40 bg-[#03203d]/90 backdrop-blur-md shadow-lg border border-[#03203d]/50 w-full py-2"
       >
         <div className="flex items-center space-x-1">
           {/* Project Selector */}

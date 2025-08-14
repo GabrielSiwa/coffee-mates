@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import {
   Code,
-  Cpu,
   Eye,
   Brain,
   Zap,
@@ -36,7 +35,7 @@ export default function EyemoTechStack() {
     },
     {
       category: "Mobile Development",
-      icon: Monitor,
+      icon: Smartphone,
       color: "from-purple-500 to-pink-500",
       technologies: [
         {
@@ -103,9 +102,9 @@ export default function EyemoTechStack() {
   return (
     <section
       id="tech-stack"
-      className="py-20 bg-gradient-to-b from-gray-900 to-black"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-black"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
           <motion.div
@@ -140,7 +139,7 @@ export default function EyemoTechStack() {
         </div>
 
         {/* Technology Categories */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16">
           {technologies.map((category, index) => (
             <motion.div
               key={index}

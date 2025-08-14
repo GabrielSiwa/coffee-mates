@@ -1,68 +1,72 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Users, Eye, Brain, Code, Palette } from "lucide-react";
+import { Users, Brain, Code, Coffee } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import Image from "next/image";
+import { useState } from "react";
 
 export default function EyemoTeam() {
+  const [imageErrors, setImageErrors] = useState<Set<string>>(new Set());
+
+  const handleImageError = (memberName: string) => {
+    setImageErrors((prev) => new Set(prev).add(memberName));
+  };
+
   const teamMembers = [
     {
       name: "Alessandra Nicole Claur",
-      role: "Project Coordinator",
-      icon: Users,
-      description:
-        "Leads project coordination, manages timelines, and ensures seamless collaboration across all development phases.",
-      gradient: "from-purple-500 to-blue-500",
+      profile: "alessandra-profile.jpg",
+      linkedinHandle: "alessandra-claur",
+      githubHandle: "alessandraclaur",
     },
     {
       name: "Mitzi Vera Escartin",
-      role: "AI Integration Specialist",
-      icon: Brain,
-      description:
-        "Specializes in Azure Cognitive Services integration and AI-powered accessibility features implementation.",
-      gradient: "from-pink-500 to-purple-500",
+      profile: "mitzi-profile.jpg",
+      linkedinHandle: "mitzi-vera",
+      githubHandle: "mitzi-vera",
     },
     {
       name: "Lulubelle Fontelo",
-      role: "UX/Accessibility Designer",
-      icon: Palette,
-      description:
-        "Designs inclusive user experiences and ensures accessibility compliance for visually impaired users.",
-      gradient: "from-blue-500 to-cyan-500",
+      profile: "lulubelle-profile.jpg",
+      linkedinHandle: "lulubellefontelo",
+      githubHandle: "LulubelleF",
     },
     {
       name: "Gabriel Ira Siwa",
-      role: "Mobile Developer",
-      icon: Code,
-      description:
-        "Develops React Native application with focus on gesture controls and voice interface implementation.",
-      gradient: "from-green-500 to-teal-500",
+      profile: "gabriel-profile.jpg",
+      linkedinHandle: "gabrielsiwa",
+      githubHandle: "GabrielSiwa",
     },
     {
       name: "Bryan Benedict Teruel",
-      role: "Azure Services Engineer",
-      icon: Eye,
-      description:
-        "Implements Azure Computer Vision, Speech Services, and ensures optimal cloud service integration.",
-      gradient: "from-orange-500 to-red-500",
+      profile: "bryan-profile.jpg",
+      linkedinHandle: "benteruel",
+      githubHandle: "BryanTeruel",
     },
   ];
 
   return (
     <section
       id="team"
-      className="py-20 bg-gradient-to-b from-gray-900 to-black"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-900 to-black"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-full px-4 py-2 mb-4"
+            className="inline-flex items-center gap-2  px-4 py-2 mb-4"
           >
-            <Users className="w-5 h-5 text-purple-400" />
-            <span className="text-purple-400 font-medium">Our Team</span>
+            <Image
+              src="/images/coffee_shop_logo.png"
+              alt="Coffee Mates Logo"
+              width={192}
+              height={192}
+              className="object-cover w-full h-full rounded-full"
+            />
           </motion.div>
 
           <motion.h2
@@ -71,7 +75,7 @@ export default function EyemoTeam() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl md:text-5xl font-bold text-white mb-6"
           >
-            Meet the EyeMo Team
+            The Team Behind EyeMo
           </motion.h2>
 
           <motion.p
@@ -85,8 +89,9 @@ export default function EyemoTeam() {
             eye-tracking solutions.
           </motion.p>
         </div>
-        {/* Team Members Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+
+        {/* Team Members Grid - First Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
           {teamMembers.slice(0, 3).map((member, index) => (
             <motion.div
               key={index}
@@ -96,29 +101,58 @@ export default function EyemoTeam() {
               className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-purple-500/30 transition-all duration-300 group"
             >
               <div className="text-center">
-                <div
-                  className={`w-16 h-16 bg-gradient-to-r ${member.gradient} rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}
-                >
-                  <member.icon className="w-8 h-8 text-white" />
+                <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 bg-gradient-to-r from-purple-500 to-blue-500 p-1">
+                  {!imageErrors.has(member.name) ? (
+                    <Image
+                      src={`/images/${member.profile}`}
+                      alt={member.name}
+                      width={96}
+                      height={96}
+                      className="w-full h-full object-cover rounded-full"
+                      onError={() => handleImageError(member.name)}
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
+                      <span className="text-white text-2xl font-bold">
+                        {member.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <h3 className="text-xl font-bold text-white mb-2">
                   {member.name}
                 </h3>
-                <div
-                  className={`inline-block px-3 py-1 bg-gradient-to-r ${member.gradient} text-white text-sm font-medium rounded-full mb-4`}
-                >
-                  {member.role}
+
+                {/* Social Links - Same as POTS */}
+                <div className="flex justify-center gap-3 pt-4">
+                  <a
+                    href={`https://linkedin.com/in/${member.linkedinHandle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 bg-gray-200 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
+                  >
+                    <FaLinkedin size={32} />
+                  </a>
+                  <a
+                    href={`https://github.com/${member.githubHandle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors"
+                  >
+                    <FaGithub size={32} />
+                  </a>
                 </div>
-                <p className="text-gray-400 leading-relaxed text-sm">
-                  {member.description}
-                </p>
               </div>
             </motion.div>
           ))}
         </div>
+
         {/* Second Row */}
-        <div className="grid md:grid-cols-2 gap-8 mb-16 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 mb-16 max-w-4xl mx-auto">
           {teamMembers.slice(3).map((member, index) => (
             <motion.div
               key={index + 3}
@@ -128,74 +162,56 @@ export default function EyemoTeam() {
               className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-purple-500/30 transition-all duration-300 group"
             >
               <div className="text-center">
-                <div
-                  className={`w-16 h-16 bg-gradient-to-r ${member.gradient} rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}
-                >
-                  <member.icon className="w-8 h-8 text-white" />
+                <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 bg-gradient-to-r from-purple-500 to-blue-500 p-1">
+                  {!imageErrors.has(member.name) ? (
+                    <Image
+                      src={`/images/${member.profile}`}
+                      alt={member.name}
+                      width={96}
+                      height={96}
+                      className="w-full h-full object-cover rounded-full"
+                      onError={() => handleImageError(member.name)}
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
+                      <span className="text-white text-2xl font-bold">
+                        {member.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <h3 className="text-xl font-bold text-white mb-2">
                   {member.name}
                 </h3>
-                <div
-                  className={`inline-block px-3 py-1 bg-gradient-to-r ${member.gradient} text-white text-sm font-medium rounded-full mb-4`}
-                >
-                  {member.role}
+
+                {/* Social Links - Same as POTS */}
+                <div className="flex justify-center gap-3 pt-4">
+                  <a
+                    href={`https://linkedin.com/in/${member.linkedinHandle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 bg-gray-200 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
+                  >
+                    <FaLinkedin size={32} />
+                  </a>
+                  <a
+                    href={`https://github.com/${member.githubHandle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors"
+                  >
+                    <FaGithub size={32} />
+                  </a>
                 </div>
-                <p className="text-gray-400 leading-relaxed text-sm">
-                  {member.description}
-                </p>
               </div>
             </motion.div>
           ))}
         </div>
-        {/* Team Mission
-        <motion.div
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-sm border border-purple-500/20 rounded-3xl p-12 text-center"
-        >
-          <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-8">
-            <Eye className="w-10 h-10 text-white" />
-          </div>
 
-          <h3 className="text-3xl font-bold text-white mb-6">Our Mission</h3>
-          <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed mb-8">
-            We are Group 5 from INTP 302 - Emerging Trends in Software
-            Development, working together to create innovative accessibility
-            solutions. EyeMo represents our commitment to using AI and voice
-            technology to empower individuals with visual impairments through
-            hands-free mobile interaction.
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-8 mt-12">
-            <div className="text-center">
-              <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
-                Voice-First
-              </div>
-              <p className="text-gray-400">
-                Hands-free interaction through voice and gestures
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
-                AI-Powered
-              </div>
-              <p className="text-gray-400">
-                Azure Cognitive Services for intelligent processing
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-2">
-                Accessible
-              </div>
-              <p className="text-gray-400">
-                Designed specifically for visual accessibility needs
-              </p>
-            </div>
-          </div>
-        </motion.div> */}
         {/* Research & Development */}
         <motion.div
           initial={{ y: 30, opacity: 0 }}

@@ -40,9 +40,9 @@ export default function EyemoSolution() {
   return (
     <section
       id="solution"
-      className="py-20 bg-gradient-to-b from-gray-800 to-gray-900"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-800 to-gray-900"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
           <motion.div
@@ -97,7 +97,7 @@ export default function EyemoSolution() {
         </motion.div>
 
         {/* Features Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
           {features.map((feature, index) => (
             <motion.div
               key={index}

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Eye, ArrowDown } from "lucide-react";
+import Image from "next/image"; // Add this import
 
 export default function EyemoHero() {
   return (
@@ -15,7 +16,7 @@ export default function EyemoHero() {
         <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 flex flex-col items-center justify-center min-h-screen text-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col items-center justify-center min-h-screen text-center">
         {/* Logo/Icon */}
         <motion.div
           initial={{ scale: 0, opacity: 0 }}
@@ -23,8 +24,14 @@ export default function EyemoHero() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-8"
         >
-          <div className="w-24 h-24 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center shadow-2xl">
-            <Eye className="w-12 h-12 text-white" />
+          <div className="w-24 h-24 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center shadow-2xl p-2">
+            <Image
+              src="/images/eyemo-logo.png"
+              alt="EyeMo Logo"
+              width={80}
+              height={80}
+              className="w-full h-full object-contain"
+            />
           </div>
         </motion.div>
 

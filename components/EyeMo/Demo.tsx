@@ -37,9 +37,9 @@ export default function EyemoDemo() {
   return (
     <section
       id="demo"
-      className="py-20 bg-gradient-to-b from-black to-gray-900"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-black to-gray-900"
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
           <motion.div
@@ -74,7 +74,7 @@ export default function EyemoDemo() {
         </div>
 
         {/* Demo Navigation */}
-        <div className="grid md:grid-cols-4 gap-4 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6 mb-12">
           {demoFeatures.map((feature, index) => (
             <motion.button
               key={index}
@@ -136,7 +136,7 @@ export default function EyemoDemo() {
         </motion.div>
 
         {/* Interactive Features */}
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12">
           <motion.div
             initial={{ y: 30, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
