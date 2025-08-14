@@ -239,6 +239,41 @@ html.dark {
     background-color: rgba(30, 58, 95, 0.9);
   }
 
+  /* EyeMo Green Theme Colors */
+  .bg-eyemo {
+    background-color: #0d8043;
+  }
+
+  .text-eyemo {
+    color: #0d8043;
+  }
+
+  .border-eyemo {
+    border-color: #0d8043;
+  }
+
+  /* EyeMo opacity variants */
+  .bg-eyemo\/10 {
+    background-color: rgba(13, 128, 67, 0.1);
+  }
+
+  .bg-eyemo\/20 {
+    background-color: rgba(13, 128, 67, 0.2);
+  }
+
+  .bg-eyemo\/50 {
+    background-color: rgba(13, 128, 67, 0.5);
+  }
+
+  .bg-eyemo\/90 {
+    background-color: rgba(13, 128, 67, 0.9);
+  }
+
+  /* EyeMo hover variants */
+  .hover\:bg-eyemo\/90:hover {
+    background-color: rgba(13, 128, 67, 0.9);
+  }
+
   .ring-navy\/50 {
     --tw-ring-color: rgba(30, 58, 95, 0.5);
   }

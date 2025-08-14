@@ -189,7 +189,7 @@ export default function EyemoTechStack() {
 
           <div className="flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="flex-1 text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-eyemo rounded-full flex items-center justify-center mx-auto mb-4">
                 <Smartphone className="w-8 h-8 text-white" />
               </div>
               <h4 className="text-lg font-semibold text-white mb-2">
@@ -201,7 +201,7 @@ export default function EyemoTechStack() {
             </div>
 
             <div className="flex-1 text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-eyemo rounded-full flex items-center justify-center mx-auto mb-4">
                 <Brain className="w-8 h-8 text-white" />
               </div>
               <h4 className="text-lg font-semibold text-white mb-2">
@@ -213,7 +213,7 @@ export default function EyemoTechStack() {
             </div>
 
             <div className="flex-1 text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-eyemo rounded-full flex items-center justify-center mx-auto mb-4">
                 <Volume2 className="w-8 h-8 text-white" />
               </div>
               <h4 className="text-lg font-semibold text-white mb-2">

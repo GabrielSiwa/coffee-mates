@@ -40,7 +40,7 @@ export default function EyemoSolution() {
   return (
     <section
       id="solution"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-eyemo-primary-800 to-eyemo-primary-900 border-b border-gray-700"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-eyemo/10 border-b border-gray-700"
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
@@ -106,10 +106,10 @@ export default function EyemoSolution() {
               initial={{ y: 30, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-eyemo-primary-800 opacity-50 backdrop-blur-sm border border-eyemo-primary/20 rounded-2xl p-8 hover:border-eyemo-primary hover:opacity-30 transition-all duration-300 group"
+              className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-eyemo transition-all duration-300 group"
             >
               <div className="flex items-center gap-4 mb-6 group-hover:scale-110 transition-transform duration-300">
-                <div className="w-12 h-12 bg-eyemo-gradient-primary rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-eyemo rounded-xl flex items-center justify-center">
                   <feature.icon className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold text-white">
@@ -132,10 +132,10 @@ export default function EyemoSolution() {
               initial={{ y: 30, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-eyemo-primary-800 opacity-50 backdrop-blur-sm border border-eyemo-primary/20 rounded-2xl p-8 hover:border-eyemo-primary hover:opacity-30 transition-all duration-300 group"
+              className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8 hover:border-eyemo transition-all duration-300 group"
             >
               <div className="flex items-center gap-4 mb-6 group-hover:scale-110 transition-transform duration-300">
-                <div className="w-12 h-12 bg-eyemo-gradient-primary rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-eyemo rounded-xl flex items-center justify-center">
                   <feature.icon className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold text-white">
@@ -154,7 +154,7 @@ export default function EyemoSolution() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="bg-gradient-to-r from-blue-900/30 to-purple-900/30 backdrop-blur-sm rounded-3xl p-12"
+          className="bg-eyemo/20 backdrop-blur-sm rounded-3xl p-12"
         >
           <h3 className="text-3xl font-bold text-white text-center mb-12">
             How EyeMo Works
@@ -162,7 +162,7 @@ export default function EyemoSolution() {
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-eyemo rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-white font-bold text-xl">1</span>
               </div>
               <h4 className="text-lg font-semibold text-white mb-2">
@@ -174,7 +174,7 @@ export default function EyemoSolution() {
             </div>
 
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-eyemo rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-white font-bold text-xl">2</span>
               </div>
               <h4 className="text-lg font-semibold text-white mb-2">
@@ -187,7 +187,7 @@ export default function EyemoSolution() {
             </div>
 
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-eyemo rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-white font-bold text-xl">3</span>
               </div>
               <h4 className="text-lg font-semibold text-white mb-2">
