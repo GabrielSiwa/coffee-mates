@@ -55,7 +55,7 @@ export default function EyemoDemo() {
                   controlsList="nodownload noremoteplayback noplaybackrate"
                 >
                   <source
-                    src="/demo/eyemo/EyeMo-Demo-Full.mp4"
+                    src="/demo/eyemo/DemoVideo_EyeMo.mp4"
                     type="video/mp4"
                   />
                   Your browser does not support the video tag.
