@@ -49,7 +49,7 @@ export default function EyemoSolution() {
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight"
+            className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight"
           >
             EyeMo: AI-Powered Voice-Controlled Mobile App
           </motion.h2>
@@ -59,9 +59,10 @@ export default function EyemoSolution() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl text-gray-300 max-w-3xl mx-auto"
           >
-            A revolutionary mobile application that empowers individuals with
-            visual impairments through Azure Cognitive Services, delivering
-            real-time OCR, scene recognition, and geolocation features.
+            EyeMo empowers people with visual impairments through voice and
+            gesture control. Powered by Azure Cognitive Services, it delivers
+            real-time text recognition, scene awareness, and location guidance —
+            all in a seamless, hands-free experience.
           </motion.p>
         </div>
 
@@ -76,14 +77,14 @@ export default function EyemoSolution() {
             <div className="w-20 h-20 bg-eyemo-gradient-primary rounded-full flex items-center justify-center">
               <Eye className="w-10 h-10 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-white">
+            <h3 className="text-xl font-bold text-white">
               Your Voice, Your Interface
             </h3>
           </div>
           <p className="text-gray-300 max-w-2xl mx-auto text-lg">
-            EyeMo uses Azure Cognitive Services and gesture activation to
-            provide a fully hands-free experience, converting voice commands and
-            shake gestures into powerful accessibility tools.
+            With simple voice commands and intuitive gestures, EyeMo transforms
+            your phone into an accessibility tool designed for independence and
+            ease.
           </p>
         </motion.div>
 
