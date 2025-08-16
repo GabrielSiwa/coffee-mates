@@ -49,7 +49,7 @@ export default function EyemoTeam() {
   return (
     <section
       id="team"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-900 via-black to-gray-900 border-b border-eyemo/20 relative overflow-hidden"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-eyemo/20 border-b border-gray-700"
     >
       {/* Animated Background Elements */}
       <div className="absolute inset-0 opacity-30">
@@ -61,19 +61,6 @@ export default function EyemoTeam() {
       <div className="w-full max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-3 px-6 py-3 mb-6"
-          >
-            <div className="w-8 h-8 bg-eyemo rounded-full flex items-center justify-center">
-              <Users className="w-4 h-4 text-white" />
-            </div>
-            <span className="text-eyemo font-semibold text-lg">Our Team</span>
-            <Sparkles className="w-4 h-4 text-eyemo animate-pulse" />
-          </motion.div>
-
           <motion.h2
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
@@ -254,15 +241,6 @@ export default function EyemoTeam() {
           <div className="absolute inset-0 bg-gradient-to-r from-eyemo/10 to-green-400/10 rounded-3xl blur-xl opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
 
           <div className="relative bg-gray-800/30 backdrop-blur-xl border border-eyemo/30 rounded-3xl p-10 hover:border-eyemo/50 transition-all duration-500">
-            <div className="flex items-center justify-center gap-3 mb-8">
-              <div className="w-12 h-12 bg-gradient-to-br from-eyemo to-green-400 rounded-full flex items-center justify-center">
-                <Eye className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-3xl font-bold text-white">
-                Research & Development Focus
-              </h3>
-            </div>
-
             <div className="grid md:grid-cols-2 gap-10">
               <motion.div
                 whileHover={{ scale: 1.02 }}

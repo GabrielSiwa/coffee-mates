@@ -23,7 +23,7 @@ import EyemoFooter from "@/components/EyeMo/Footer";
 type ProjectKey = "pots" | "eyemo";
 
 export default function Home() {
-  const [currentProject, setCurrentProject] = useState<ProjectKey>("pots");
+  const [currentProject, setCurrentProject] = useState<ProjectKey>("eyemo");
 
   return (
     <>

@@ -40,23 +40,11 @@ export default function EyemoSolution() {
   return (
     <section
       id="solution"
-      className="py-16 px-4 sm:px-6 lg:px-8 bg-eyemo/10 border-b border-gray-700"
+      className="py-16 px-4 sm:px-6 lg:px-8 bg-eyemo/20 border-b border-gray-700"
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4"
-          >
-            <Lightbulb className="w-5 h-5 text-eyemo-secondary" />
-            <span className="text-eyemo-secondary font-medium">
-              Our Solution
-            </span>
-          </motion.div>
-
           <motion.h2
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}

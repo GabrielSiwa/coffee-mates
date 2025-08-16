@@ -1,104 +1,31 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Github, Linkedin } from "lucide-react";
-import Image from "next/image";
-
-export default function EyemoFooter() {
+export default function FooterSection() {
   return (
-    <footer className="bg-black border-t border-gray-800">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Logo & Description */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
-                <Image
-                  src="/images/coffee_shop_logo.png"
-                  alt="Coffee Mates Logo"
-                  width={24}
-                  height={24}
-                  className="w-6 h-6"
-                />
-              </div>
-              <span className="text-2xl font-bold text-white">EyeMo</span>
-            </div>
-            <p className="text-gray-400 mb-6 max-w-md">
-              AI-Powered Voice-Controlled Mobile App for Visual Accessibility
-              using Azure Cognitive Services.
-            </p>
-            <div className="flex gap-4">
-              <a
-                href="#"
-                className="text-gray-400 hover:text-purple-400 transition-colors"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-              <a
-                href="#"
-                className="text-gray-400 hover:text-purple-400 transition-colors"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
+    <footer className="py-16 px-6 bg-eyemo/20 text-center border-t border-gray-700">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-2xl font-bold mb-6 text-white">
+          <span className="text-eyemo">Acknowledgements</span>
+        </h2>
 
-          {/* Features */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Features</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li>
-                <a href="#" className="hover:text-purple-400 transition-colors">
-                  Text Recognition
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-purple-400 transition-colors">
-                  Scene Description
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-purple-400 transition-colors">
-                  Voice Commands
-                </a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-purple-400 transition-colors">
-                  Location Services
-                </a>
-              </li>
-            </ul>
-          </div>
+        <p className="text-gray-300 mb-6 leading-relaxed">
+          We'd like to sincerely thank the following individuals and
+          organizations for their support and guidance throughout the project:
+        </p>
 
-          {/* Contact */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Contact</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4" />
-                <span className="text-sm">coffeemates@email.com</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin className="w-4 h-4" />
-                <span className="text-sm">Philippines</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <ul className="text-gray-200 space-y-3 mb-8">
+          <li className="flex items-center justify-center gap-2">
+            🎓 <strong className="text-eyemo">Medhi Shokrani</strong>
+          </li>
+          <li className="flex items-center justify-center gap-2">
+            🎓 <strong className="text-eyemo">Ali Moussa</strong>
+          </li>
+        </ul>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500 text-sm">
-            © 2024 Coffee Mates. All rights reserved.
+        <div className="border-gray-700">
+          <p className="text-sm text-gray-400">
+            &copy; {new Date().getFullYear()}{" "}
+            <span className="text-eyemo font-semibold">EyeMo</span> — All rights
+            reserved.
           </p>
-          <div className="flex gap-6 text-sm text-gray-500">
-            <a href="#" className="hover:text-purple-400 transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-purple-400 transition-colors">
-              Terms of Service
-            </a>
-          </div>
         </div>
       </div>
     </footer>
