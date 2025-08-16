@@ -15,6 +15,7 @@ import {
   Eye,
   Home,
   ChevronDown,
+  Coffee,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -63,6 +64,8 @@ export default function FloatingNav({
   const [isOpen, setIsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [showProjectDropdown, setShowProjectDropdown] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
   const router = useRouter();
 
   const safeCurrentProject: ProjectKey = currentProject || "pots";
@@ -81,6 +84,28 @@ export default function FloatingNav({
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
+
+  useEffect(() => {
+    const controlNavbar = () => {
+      if (typeof window !== "undefined") {
+        const currentScrollY = window.scrollY;
+
+        // Show navbar when scrolling up, hide when scrolling down
+        if (currentScrollY < lastScrollY || currentScrollY < 100) {
+          setIsVisible(true);
+        } else {
+          setIsVisible(false);
+        }
+
+        setLastScrollY(currentScrollY);
+      }
+    };
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("scroll", controlNavbar);
+      return () => window.removeEventListener("scroll", controlNavbar);
+    }
+  }, [lastScrollY]);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -113,7 +138,9 @@ export default function FloatingNav({
       <motion.nav
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="fixed top-0 left-0 right-0 z-50 bg-gray-900/90 backdrop-blur-lg border-b border-gray-700/50"
+        className={`fixed top-0 left-0 right-0 z-50 bg-gray-900/90 backdrop-blur-lg border-b border-gray-700/50 transition-transform duration-300 ${
+          isVisible ? "translate-y-0" : "-translate-y-full"
+        }`}
       >
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
@@ -127,7 +154,7 @@ export default function FloatingNav({
               <div
                 className={`w-8 h-8 rounded-lg ${currentProjectData.color} flex items-center justify-center`}
               >
-                <Home className="w-4 h-4 text-white" />
+                <Coffee className="w-4 h-4 text-white" />
               </div>
               <span className="font-bold text-xl">Coffee Mates</span>
             </motion.button>
@@ -239,7 +266,9 @@ export default function FloatingNav({
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(!isOpen)}
-        className={`fixed top-4 right-4 z-50 w-14 h-14 rounded-full shadow-xl transition-all duration-300 ${
+        className={`fixed ${
+          safeCurrentProject === "eyemo" ? "top-4 left-4" : "top-4 right-4"
+        } z-50 w-14 h-14 rounded-full shadow-xl transition-all duration-300 ${
           isOpen ? "bg-red-500 rotate-90" : currentProjectData.color
         }`}
       >

@@ -44,7 +44,7 @@ export default function EyemoSolution() {
     >
       <div className="w-full max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center">
           <motion.h2
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
@@ -53,7 +53,6 @@ export default function EyemoSolution() {
           >
             EyeMo: AI-Powered Voice-Controlled Mobile App
           </motion.h2>
-
           <motion.p
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
@@ -71,14 +70,16 @@ export default function EyemoSolution() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="bg-eyemo-gradient-card backdrop-blur-sm rounded-3xl p-12 mb-16 text-center opacity-30"
+          className="bg-eyemo-gradient-card backdrop-blur-sm rounded-3xl p-4 mb-4 text-center opacity-30"
         >
-          <div className="w-20 h-20 bg-eyemo-gradient-primary rounded-full flex items-center justify-center mx-auto mb-8">
-            <Eye className="w-10 h-10 text-white" />
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <div className="w-20 h-20 bg-eyemo-gradient-primary rounded-full flex items-center justify-center">
+              <Eye className="w-10 h-10 text-white" />
+            </div>
+            <h3 className="text-2xl font-bold text-white">
+              Your Voice, Your Interface
+            </h3>
           </div>
-          <h3 className="text-2xl font-bold text-white mb-4">
-            Your Voice, Your Interface
-          </h3>
           <p className="text-gray-300 max-w-2xl mx-auto text-lg">
             EyeMo uses Azure Cognitive Services and gesture activation to
             provide a fully hands-free experience, converting voice commands and

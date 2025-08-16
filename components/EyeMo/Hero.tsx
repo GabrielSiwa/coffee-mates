@@ -40,7 +40,7 @@ export default function EyemoHero() {
               EyeMo
             </span>
           </h1>
-          <p className="text-lg md:text-2xl text-nowrap text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-2xl text-gray-300 max-w-5xl mx-auto leading-relaxed">
             Empowering{" "}
             <span className="text-eyemo font-semibold">
               visual accessibility
@@ -58,25 +58,26 @@ export default function EyemoHero() {
         className="relative w-screen h-[67vh] bg-eyemo/30 mb-12 group flex items-center justify-center"
       >
         <video
-          className="h-full w-auto object-contain"
+          className="h-full w-auto object-contain rounded-lg"
           autoPlay
           muted
           loop
           playsInline
           controls
+          controlsList="nodownload noremoteplayback noplaybackrate"
         >
           <source src="/demo/eyemo/EyeMo-Ad.mp4" type="video/mp4" />
         </video>
       </motion.div>
 
       {/* Continue with the rest inside container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 text-center">
         {/* Enhanced Key Features */}
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 max-w-5xl mx-auto"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 max-w-5xl mx-auto mt-4"
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
@@ -137,7 +138,7 @@ export default function EyemoHero() {
             className="relative px-10 py-4 bg-eyemo text-white font-bold rounded-2xl shadow-lg hover:shadow-xl hover:shadow-eyemo/20 transition-all duration-300 group overflow-hidden"
           >
             <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12" />
-            <span className="relative flex items-center gap-2">
+            <span className="relative flex items-center text-center gap-2">
               <Play className="w-5 h-5" />
               Watch Full Demo
             </span>

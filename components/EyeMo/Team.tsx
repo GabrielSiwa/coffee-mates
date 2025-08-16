@@ -53,9 +53,9 @@ export default function EyemoTeam() {
     >
       {/* Animated Background Elements */}
       <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-eyemo/10 rounded-full blur-2xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-48 h-48 bg-eyemo/5 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/3 w-24 h-24 bg-eyemo/15 rounded-full blur-xl animate-pulse delay-500" />
+        <div className="absolute top-20 left-10 w-32 h-32 bg-eyemo rounded-full blur-2xl animate-pulse" />
+        <div className="absolute bottom-20 right-10 w-48 h-48 bg-green rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute top-1/2 left-1/3 w-24 h-24 bg-eyemo/30 rounded-full blur-xl animate-pulse delay-500" />
       </div>
 
       <div className="w-full max-w-7xl mx-auto relative z-10">
@@ -86,7 +86,7 @@ export default function EyemoTeam() {
         </div>
 
         {/* Team Members Grid - First Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
           {teamMembers.slice(0, 3).map((member, index) => (
             <motion.div
               key={index}
@@ -159,7 +159,7 @@ export default function EyemoTeam() {
         </div>
 
         {/* Second Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-20 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12 max-w-4xl mx-auto">
           {teamMembers.slice(3).map((member, index) => (
             <motion.div
               key={index + 3}

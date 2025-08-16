@@ -62,7 +62,7 @@ export default function EyemoProblem() {
         </div>
 
         {/* Problem Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12">
           {problems.map((problem, index) => (
             <motion.div
               key={index}

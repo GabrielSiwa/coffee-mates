@@ -23,7 +23,7 @@ import EyemoFooter from "@/components/EyeMo/Footer";
 type ProjectKey = "pots" | "eyemo";
 
 export default function Home() {
-  const [currentProject, setCurrentProject] = useState<ProjectKey>("eyemo");
+  const [currentProject, setCurrentProject] = useState<ProjectKey>("pots");
 
   return (
     <>
@@ -31,8 +31,6 @@ export default function Home() {
         currentProject={currentProject}
         onProjectChange={setCurrentProject}
       />
-
-      {/* Shared sections that appear in both projects */}
 
       {/* Project-specific content */}
       {currentProject === "pots" && (
