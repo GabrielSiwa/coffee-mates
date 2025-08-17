@@ -342,6 +342,7 @@ export default function DemoSection() {
                   autoPlay
                   loop={false}
                   playsInline
+                  controlsList="nodownload noremoteplayback noplaybackrate"
                   onEnded={() => {
                     setTimeout(() => navigateImage("next"), 1000); // 1 second delay
                   }}

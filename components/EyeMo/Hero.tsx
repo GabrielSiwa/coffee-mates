@@ -7,7 +7,6 @@ import {
   Eye,
   Zap,
   MapPin,
-  Sparkles,
   Pause,
   Volume2,
   VolumeX,
@@ -344,6 +343,12 @@ export default function EyemoHero() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              const demoSection = document.getElementById("demo");
+              if (demoSection) {
+                demoSection.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
             className="relative px-10 py-4 bg-eyemo text-white font-bold rounded-2xl shadow-lg hover:shadow-xl hover:shadow-eyemo/20 transition-all duration-300 group overflow-hidden"
           >
             <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12" />
@@ -356,6 +361,12 @@ export default function EyemoHero() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            onClick={() => {
+              const techStackSection = document.getElementById("tech-stack");
+              if (techStackSection) {
+                techStackSection.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
             className="px-10 py-4 border-2 border-eyemo text-eyemo font-bold rounded-2xl hover:bg-eyemo hover:text-white transition-all duration-300 backdrop-blur-sm"
           >
             Learn More

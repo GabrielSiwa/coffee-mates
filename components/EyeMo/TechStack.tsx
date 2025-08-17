@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import {
-  Code,
   Eye,
   Brain,
   Zap,
@@ -15,7 +14,7 @@ import {
 export default function EyemoTechStack() {
   const technologies = [
     {
-      category: "Azure Cognitive Services",
+      category: "AI Services",
       icon: Brain,
       color: "from-blue-500 to-cyan-500",
       technologies: [
@@ -24,8 +23,8 @@ export default function EyemoTechStack() {
           description: "OCR for text extraction and scene analysis",
         },
         {
-          name: "Azure Speech Services",
-          description: "Speech-to-Text and Text-to-Speech capabilities",
+          name: "OpenAI API",
+          description: "Advanced language processing and speech capabilities",
         },
         {
           name: "Azure Location Services",
@@ -48,7 +47,8 @@ export default function EyemoTechStack() {
         },
         {
           name: "Mobile Sensors",
-          description: "Camera, microphone, and GPS integration",
+          description:
+            "Camera, microphone, and tap sensors for voice activation",
         },
       ],
     },
@@ -59,15 +59,15 @@ export default function EyemoTechStack() {
       technologies: [
         {
           name: "REST API Integration",
-          description: "Secure communication with Azure services",
+          description: "Secure communication with OpenAI and Azure services",
         },
         {
           name: "Real-time Processing",
-          description: "Immediate OCR and object recognition",
+          description: "Immediate OCR and voice command processing",
         },
         {
-          name: "SSML Formatting",
-          description: "High-quality, configurable speech output",
+          name: "Voice Synthesis",
+          description: "High-quality, natural speech output via OpenAI",
         },
       ],
     },
@@ -77,12 +77,13 @@ export default function EyemoTechStack() {
       color: "from-green-500 to-teal-500",
       technologies: [
         {
-          name: "Gesture Control",
-          description: "Shake-to-activate functionality",
+          name: "Tap-to-Activate",
+          description: "Simple tap activation for voice commands",
         },
         {
-          name: "Voice Commands",
-          description: "Hands-free voice-only interface",
+          name: "Scene Description",
+          description:
+            "AI describes surroundings and objects for spatial awareness",
         },
         {
           name: "Haptic Feedback",
@@ -186,7 +187,7 @@ export default function EyemoTechStack() {
                 Mobile Input
               </h4>
               <p className="text-gray-400 text-sm">
-                Camera, microphone, and gesture sensors for data capture
+                Camera, microphone, and tap sensors for data capture
               </p>
             </div>
 

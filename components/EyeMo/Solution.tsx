@@ -25,9 +25,9 @@ export default function EyemoSolution() {
     },
     {
       icon: Users,
-      title: "Shake-to-Activate",
+      title: "Tap-to-Activate",
       description:
-        "Gesture-activated interface that removes the need for on-screen menu navigation or visual interaction.",
+        "Tap-activated interface that removes the need for on-screen menu navigation or visual interaction.",
     },
     {
       icon: Shield,
@@ -156,10 +156,10 @@ export default function EyemoSolution() {
                 <span className="text-white font-bold text-xl">1</span>
               </div>
               <h4 className="text-lg font-semibold text-white mb-2">
-                Shake to Activate
+                Tap to Activate
               </h4>
               <p className="text-gray-400">
-                Simple gesture activation eliminates need for visual navigation
+                Simple tap activation eliminates need for visual navigation
               </p>
             </div>
 
@@ -171,7 +171,7 @@ export default function EyemoSolution() {
                 Voice Commands
               </h4>
               <p className="text-gray-400">
-                Azure Speech Services process voice input and provide audio
+                OpenAI Speech Services process voice input and provide audio
                 feedback
               </p>
             </div>
