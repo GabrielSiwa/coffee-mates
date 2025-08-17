@@ -7,7 +7,6 @@ import { useRef, useEffect } from "react";
 export default function EyemoDemo() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Intersection Observer for demo video
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -23,7 +22,7 @@ export default function EyemoDemo() {
         });
       },
       {
-        threshold: 0.5, // Play when 50% of video is visible
+        threshold: 0.5,
       }
     );
 
@@ -185,7 +184,7 @@ export default function EyemoDemo() {
                     <span>Visit our Emergex booth to try live demo</span>
                   </div>
                   <div className="text-xs opacity-90 font-normal">
-                    CapCon • Aug 20 • 10-11:30am • Senator Burns NK013
+                    Emergex • Aug 20 • 10-11:30am • Senator Burns NK013
                   </div>
                 </span>
               </motion.button>
