@@ -16,6 +16,7 @@ import {
   Home,
   ChevronDown,
   Coffee,
+  RefreshCw,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -72,6 +73,10 @@ export default function FloatingNav({
   const currentNavItems = projects[safeCurrentProject].navItems;
   const currentProjectData = projects[safeCurrentProject];
 
+  // Get all project keys
+  const projectKeys = Object.keys(projects) as ProjectKey[];
+  const hasMultipleProjects = projectKeys.length > 2;
+
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768);
@@ -122,12 +127,21 @@ export default function FloatingNav({
     onProjectChange(project);
     setShowProjectDropdown(false);
     setIsOpen(false);
+    // Always scroll to top when switching projects
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Toggle between projects (for 2 projects only)
+  const toggleProject = () => {
+    const otherProject = safeCurrentProject === "pots" ? "eyemo" : "pots";
+    handleProjectChange(otherProject);
   };
 
   const goHome = () => {
     router.push("/");
     setIsOpen(false);
+    // Always scroll to top when going home
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Desktop Navigation
@@ -162,59 +176,79 @@ export default function FloatingNav({
             <div className="flex items-center gap-6">
               {/* Project Selector */}
               <div className="relative">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setShowProjectDropdown(!showProjectDropdown)}
-                  className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full ${currentProjectData.color} text-white shadow-lg transition-all duration-200`}
-                >
-                  <CurrentProjectIcon className="w-4 h-4" />
-                  {currentProjectData.name}
-                  <ChevronDown
-                    className={`w-3 h-3 transition-transform duration-200 ${
-                      showProjectDropdown ? "rotate-180" : ""
-                    }`}
-                  />
-                </motion.button>
-
-                {/* Project Dropdown */}
-                <AnimatePresence>
-                  {showProjectDropdown && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute top-full left-0 mt-2 bg-gray-800 rounded-xl shadow-xl border border-gray-700 overflow-hidden min-w-[180px] z-50"
+                {hasMultipleProjects ? (
+                  // Show dropdown for 3+ projects
+                  <>
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() =>
+                        setShowProjectDropdown(!showProjectDropdown)
+                      }
+                      className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full ${currentProjectData.color} text-white shadow-lg transition-all duration-200`}
                     >
-                      {Object.entries(projects).map(([key, project]) => {
-                        const ProjectIcon = project.icon;
-                        const isSelected = safeCurrentProject === key;
+                      <RefreshCw className="w-4 h-4" />
+                      Switch Project
+                      <ChevronDown
+                        className={`w-3 h-3 transition-transform duration-200 ${
+                          showProjectDropdown ? "rotate-180" : ""
+                        }`}
+                      />
+                    </motion.button>
 
-                        return (
-                          <motion.button
-                            key={key}
-                            whileHover={{ x: 5 }}
-                            onClick={() =>
-                              handleProjectChange(key as ProjectKey)
-                            }
-                            className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-all duration-200 ${
-                              isSelected
-                                ? `${project.color} text-white`
-                                : "text-gray-300 hover:bg-gray-700 hover:text-white"
-                            }`}
-                          >
-                            <ProjectIcon className="w-4 h-4" />
-                            <span className="font-medium">{project.name}</span>
-                            {isSelected && (
-                              <div className="ml-auto w-2 h-2 rounded-full bg-white" />
-                            )}
-                          </motion.button>
-                        );
-                      })}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    {/* Project Dropdown */}
+                    <AnimatePresence>
+                      {showProjectDropdown && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                          transition={{ duration: 0.2 }}
+                          className="absolute top-full left-0 mt-2 bg-gray-800 rounded-xl shadow-xl border border-gray-700 overflow-hidden min-w-[180px] z-50"
+                        >
+                          {Object.entries(projects).map(([key, project]) => {
+                            const ProjectIcon = project.icon;
+                            const isSelected = safeCurrentProject === key;
+
+                            return (
+                              <motion.button
+                                key={key}
+                                whileHover={{ x: 5 }}
+                                onClick={() =>
+                                  handleProjectChange(key as ProjectKey)
+                                }
+                                className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-all duration-200 ${
+                                  isSelected
+                                    ? `${project.color} text-white`
+                                    : "text-gray-300 hover:bg-gray-700 hover:text-white"
+                                }`}
+                              >
+                                <ProjectIcon className="w-4 h-4" />
+                                <span className="font-medium">
+                                  {project.name}
+                                </span>
+                                {isSelected && (
+                                  <div className="ml-auto w-2 h-2 rounded-full bg-white" />
+                                )}
+                              </motion.button>
+                            );
+                          })}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </>
+                ) : (
+                  // Simple toggle button for 2 projects
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={toggleProject}
+                    className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full ${currentProjectData.color} text-white shadow-lg transition-all duration-200`}
+                  >
+                    <RefreshCw className="w-4 h-4" />
+                    Switch to {safeCurrentProject === "pots" ? "EyeMo" : "POTS"}
+                  </motion.button>
+                )}
               </div>
 
               {/* Navigation Items */}
@@ -300,31 +334,52 @@ export default function FloatingNav({
               <div className="p-6 pt-20">
                 {/* Project Selector */}
                 <div className="mb-6">
-                  <p className="text-gray-400 text-sm mb-3">Select Project</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {Object.entries(projects).map(([key, project]) => {
-                      const ProjectIcon = project.icon;
-                      const isSelected = safeCurrentProject === key;
+                  {hasMultipleProjects ? (
+                    <>
+                      <p className="text-gray-400 text-sm mb-3">
+                        Switch Project
+                      </p>
+                      <div className="grid grid-cols-2 gap-2">
+                        {Object.entries(projects).map(([key, project]) => {
+                          const ProjectIcon = project.icon;
+                          const isSelected = safeCurrentProject === key;
 
-                      return (
-                        <motion.button
-                          key={key}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={() => handleProjectChange(key as ProjectKey)}
-                          className={`p-3 rounded-lg text-center transition-all duration-200 ${
-                            isSelected
-                              ? `${project.color} text-white shadow-lg`
-                              : "bg-gray-800 text-gray-300 hover:bg-gray-700"
-                          }`}
-                        >
-                          <ProjectIcon className="w-6 h-6 mx-auto mb-1" />
-                          <span className="text-xs font-medium">
-                            {project.name}
-                          </span>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
+                          return (
+                            <motion.button
+                              key={key}
+                              whileTap={{ scale: 0.95 }}
+                              onClick={() =>
+                                handleProjectChange(key as ProjectKey)
+                              }
+                              className={`p-3 rounded-lg text-center transition-all duration-200 ${
+                                isSelected
+                                  ? `${project.color} text-white shadow-lg`
+                                  : "bg-gray-800 text-gray-300 hover:bg-gray-700"
+                              }`}
+                            >
+                              <ProjectIcon className="w-6 h-6 mx-auto mb-1" />
+                              <span className="text-xs font-medium">
+                                {project.name}
+                              </span>
+                            </motion.button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  ) : (
+                    // Simple toggle button for mobile
+                    <motion.button
+                      whileTap={{ scale: 0.95 }}
+                      onClick={toggleProject}
+                      className={`w-full p-4 rounded-lg text-center transition-all duration-200 ${currentProjectData.color} text-white shadow-lg`}
+                    >
+                      <RefreshCw className="w-6 h-6 mx-auto mb-2" />
+                      <span className="text-sm font-medium">
+                        Switch to{" "}
+                        {safeCurrentProject === "pots" ? "EyeMo" : "POTS"}
+                      </span>
+                    </motion.button>
+                  )}
                 </div>
 
                 {/* Navigation Items */}
