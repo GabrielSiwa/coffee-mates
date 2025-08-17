@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -38,7 +38,6 @@ const demoImages = [
     alt: "Order Tracking Interface",
     title: "Multi-Stage Tracking",
     description: "Track orders through every stage of processing",
-
     device: "desktop",
   },
   {
@@ -58,6 +57,60 @@ const demoImages = [
     device: "desktop",
   },
 ];
+
+// Video component with intersection observer
+const VideoPlayer = ({
+  src,
+  onError,
+  imageId,
+}: {
+  src: string;
+  onError: (id: number) => void;
+  imageId: number;
+}) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsInView(true);
+            video.play();
+          } else {
+            setIsInView(false);
+            video.pause();
+          }
+        });
+      },
+      {
+        threshold: 0.5, // Play when 50% of video is visible
+      }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.unobserve(video);
+    };
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+      muted
+      loop
+      playsInline
+      onError={() => onError(imageId)}
+    />
+  );
+};
 
 // Fallback placeholder component
 const DemoPlaceholder = ({
@@ -134,11 +187,6 @@ export default function DemoSection() {
               <h2 className="section-subheader font-bold text-white">
                 See <span className="text-orange">POTS</span> in Action
               </h2>
-              {/* <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-                Explore our pharmacy order tracking system through these
-                interactive previews and see how we're revolutionizing
-                medication order management.
-              </p> */}
             </AnimateOnScroll>
           </div>
           {/* Demo Grid - First 4 items */}
@@ -163,14 +211,10 @@ export default function DemoSection() {
                       />
                     ) : (
                       <>
-                        <video
+                        <VideoPlayer
                           src={image.src}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          muted
-                          playsInline
-                          onError={() => handleImageError(image.id)}
-                          onMouseEnter={(e) => e.currentTarget.play()}
-                          onMouseLeave={(e) => e.currentTarget.pause()}
+                          onError={handleImageError}
+                          imageId={image.id}
                         />
 
                         {/* Device Indicator */}
@@ -228,14 +272,10 @@ export default function DemoSection() {
                     />
                   ) : (
                     <>
-                      <video
+                      <VideoPlayer
                         src={demoImages[4].src}
-                        className="w-1080 h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        muted
-                        playsInline
-                        onError={() => handleImageError(5)}
-                        onMouseEnter={(e) => e.currentTarget.play()}
-                        onMouseLeave={(e) => e.currentTarget.pause()}
+                        onError={handleImageError}
+                        imageId={5}
                       />
 
                       {/* Device Indicator */}
