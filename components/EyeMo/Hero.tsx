@@ -1,25 +1,66 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Play,
-  ArrowDown,
-  Eye,
-  Zap,
-  MapPin,
-  Pause,
-  Volume2,
-  VolumeX,
-  Maximize,
-} from "lucide-react";
+import { Play, ArrowDown, Eye, Zap, MapPin } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
 export default function EyemoHero() {
-  const [showControls, setShowControls] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const mobileVideoRef = useRef<HTMLVideoElement>(null);
+
+  // Intersection Observer for desktop video
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+      },
+      {
+        threshold: 0.5, // Play when 50% of video is visible
+      }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.unobserve(video);
+    };
+  }, []);
+
+  // Intersection Observer for mobile video
+  useEffect(() => {
+    const video = mobileVideoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+      },
+      {
+        threshold: 0.5, // Play when 50% of video is visible
+      }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.unobserve(video);
+    };
+  }, []);
 
   // Add CSS to hide download button globally
   useEffect(() => {
@@ -80,37 +121,6 @@ export default function EyemoHero() {
     };
   }, []);
 
-  const togglePlayPause = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  };
-
-  const toggleFullscreen = () => {
-    if (videoRef.current) {
-      if (videoRef.current.requestFullscreen) {
-        videoRef.current.requestFullscreen();
-      }
-    }
-  };
-
-  const handleVideoClick = () => {
-    setShowControls(true);
-    setTimeout(() => setShowControls(false), 3000);
-  };
-
   return (
     <section
       id="hero"
@@ -152,103 +162,31 @@ export default function EyemoHero() {
             <span className="text-eyemo font-semibold">
               visual accessibility
             </span>{" "}
-            through voice-controlled AI technology
+            through tap-activated voice commands and AI technology
           </p>
         </motion.div>
       </div>
 
-      {/* Desktop Video with Working Custom Controls - Show on desktop only */}
+      {/* Desktop Video - Show on desktop only */}
       <div className="relative w-full max-w-4xl mx-auto px-4 mb-12 hidden md:block">
         <div
-          className="relative bg-black rounded-lg overflow-hidden shadow-2xl cursor-pointer group"
-          onClick={handleVideoClick}
+          className="relative bg-black rounded-lg overflow-hidden shadow-2xl"
+          onClick={() => {
+            if (videoRef.current) {
+              videoRef.current.focus();
+            }
+          }}
         >
           <video
             ref={videoRef}
             className="w-full h-auto"
-            autoPlay
-            muted
             loop
             playsInline
-            controlsList="nodownload noremoteplayback noplaybackrate nofullscreen"
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
+            controls
+            controlsList="nodownload noremoteplayback noplaybackrate"
           >
             <source src="/demo/eyemo/EyeMo-Ad.mp4" type="video/mp4" />
           </video>
-
-          {/* Custom Controls - Simpler Implementation */}
-          {showControls && (
-            <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-              {/* Center Play/Pause Button */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  togglePlayPause();
-                }}
-                className="w-20 h-20 bg-eyemo/80 rounded-full flex items-center justify-center text-white shadow-lg backdrop-blur-sm hover:scale-110 transition-transform"
-              >
-                {isPlaying ? (
-                  <Pause className="w-8 h-8" />
-                ) : (
-                  <Play className="w-8 h-8 ml-1" />
-                )}
-              </button>
-
-              {/* Control Bar */}
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {/* Play/Pause */}
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      togglePlayPause();
-                    }}
-                    className="w-10 h-10 bg-gray-800/80 rounded-full flex items-center justify-center text-white backdrop-blur-sm hover:scale-110 transition-transform"
-                  >
-                    {isPlaying ? (
-                      <Pause className="w-4 h-4" />
-                    ) : (
-                      <Play className="w-4 h-4 ml-0.5" />
-                    )}
-                  </button>
-
-                  {/* Mute/Unmute */}
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleMute();
-                    }}
-                    className="w-10 h-10 bg-gray-800/80 rounded-full flex items-center justify-center text-white backdrop-blur-sm hover:scale-110 transition-transform"
-                  >
-                    {isMuted ? (
-                      <VolumeX className="w-4 h-4" />
-                    ) : (
-                      <Volume2 className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-
-                {/* Fullscreen */}
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleFullscreen();
-                  }}
-                  className="w-10 h-10 bg-gray-800/80 rounded-full flex items-center justify-center text-white backdrop-blur-sm hover:scale-110 transition-transform"
-                >
-                  <Maximize className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* Hint Text */}
-          {!showControls && (
-            <div className="absolute top-4 left-4 bg-black/50 text-white text-xs px-3 py-1 rounded-full backdrop-blur-sm group-hover:opacity-100 opacity-0 transition-opacity">
-              Click to show controls
-            </div>
-          )}
         </div>
       </div>
 
@@ -265,8 +203,6 @@ export default function EyemoHero() {
             <video
               ref={mobileVideoRef}
               className="absolute inset-0 w-full h-full object-cover"
-              autoPlay
-              muted
               loop
               playsInline
               controls

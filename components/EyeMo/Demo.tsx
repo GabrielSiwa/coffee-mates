@@ -2,8 +2,61 @@
 
 import { motion } from "framer-motion";
 import { Play, Eye, Download } from "lucide-react";
+import { useRef, useEffect } from "react";
 
 export default function EyemoDemo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Intersection Observer for demo video
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+      },
+      {
+        threshold: 0.5, // Play when 50% of video is visible
+      }
+    );
+
+    observer.observe(video);
+
+    return () => {
+      observer.unobserve(video);
+    };
+  }, []);
+
+  // Add CSS to hide download button
+  useEffect(() => {
+    const style = document.createElement("style");
+    style.textContent = `
+      video::-webkit-media-controls-download-button {
+        display: none !important;
+      }
+      
+      video::-webkit-media-controls-cast-button {
+        display: none !important;
+      }
+      
+      video::-webkit-media-controls-picture-in-picture-button {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    return () => {
+      document.head.removeChild(style);
+    };
+  }, []);
+
   return (
     <section
       id="demo"
@@ -27,9 +80,9 @@ export default function EyemoDemo() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-xl text-gray-300 max-w-3xl mx-auto"
           >
-            Experience the power of eye-tracking technology with our interactive
-            demonstrations showcasing real-world applications and accessibility
-            features.
+            Experience the power of tap-activated voice commands with our
+            interactive demonstrations showcasing real-world applications and
+            accessibility features.
           </motion.p>
         </div>
 
@@ -46,9 +99,8 @@ export default function EyemoDemo() {
               {/* 9:16 Aspect Ratio Container */}
               <div className="relative w-full h-0 pb-[177.78%] bg-black rounded-2xl overflow-hidden shadow-2xl">
                 <video
+                  ref={videoRef}
                   className="absolute inset-0 w-full h-full object-cover"
-                  autoPlay
-                  muted
                   loop
                   playsInline
                   controls
@@ -88,8 +140,8 @@ export default function EyemoDemo() {
                 className="text-lg text-gray-300 mb-8 leading-relaxed"
               >
                 Watch our comprehensive demonstration showcasing how EyeMo
-                transforms digital accessibility through advanced eye-tracking
-                and voice-controlled navigation. See real-time interaction in
+                transforms digital accessibility through tap-activated voice
+                commands and AI-powered assistance. See real-time interaction in
                 action.
               </motion.p>
             </div>
@@ -108,9 +160,9 @@ export default function EyemoDemo() {
                 </h4>
               </div>
               <ul className="space-y-2 text-gray-300">
-                <li>• Voice commands for seamless navigation</li>
-                <li>• Accessibility features in action</li>
-                <li>• Complete user interaction workflow</li>
+                <li>• Tap-activated voice commands in action</li>
+                <li>• Text reading and scene description features</li>
+                <li>• Complete accessibility workflow demonstration</li>
               </ul>
             </motion.div>
 
