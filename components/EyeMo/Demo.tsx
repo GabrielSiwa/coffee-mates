@@ -180,7 +180,6 @@ export default function EyemoDemo() {
                 <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12" />
                 <span className="relative flex flex-col items-center justify-center gap-1">
                   <div className="flex items-center gap-2">
-                    <Play className="w-5 h-5" />
                     <span>Visit our Emergex booth to try live demo</span>
                   </div>
                   <div className="text-xs opacity-90 font-normal">

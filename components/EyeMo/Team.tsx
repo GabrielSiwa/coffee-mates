@@ -61,6 +61,17 @@ export default function EyemoTeam() {
       <div className="w-full max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
+          {/* Logo */}
+          <div className="flex justify-center mb-6">
+            <Image
+              src="/images/coffee_shop_logo.png"
+              alt="Coffee Shop Logo"
+              width={192}
+              height={192}
+              className="mx-auto rounded-full shadow-lg"
+              priority
+            />
+          </div>
           <motion.h2
             initial={{ y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
@@ -102,14 +113,21 @@ export default function EyemoTeam() {
                 <div className="text-center">
                   <div className="relative w-28 h-28 mx-auto mb-6">
                     <div className="absolute inset-0 bg-gradient-to-br from-eyemo to-green-400 rounded-full animate-pulse" />
-                    <div className="absolute inset-1 rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-500">
+                    <div
+                      className="absolute inset-1 rounded-full overflow-hidden transition-transform duration-500
+        {member.name === 'Bryan Benedict Teruel' ? ' group-hover:scale-500' : ''}"
+                    >
                       {!imageErrors.has(member.name) ? (
                         <Image
                           src={`/images/${member.profile}`}
                           alt={member.name}
                           width={112}
                           height={112}
-                          className="w-full h-full object-cover rounded-full"
+                          className={`w-full h-full object-cover rounded-full transition-transform duration-500${
+                            member.name === "Bryan Benedict Teruel"
+                              ? " scale-110"
+                              : ""
+                          }`}
                           onError={() => handleImageError(member.name)}
                         />
                       ) : (
@@ -175,14 +193,21 @@ export default function EyemoTeam() {
                 <div className="text-center">
                   <div className="relative w-28 h-28 mx-auto mb-6">
                     <div className="absolute inset-0 bg-gradient-to-br from-eyemo to-green-400 rounded-full animate-pulse" />
-                    <div className="absolute inset-1 rounded-full overflow-hidden group-hover:scale-110 transition-transform duration-500">
+                    <div
+                      className="absolute inset-1 rounded-full overflow-hidden transition-transform duration-500
+        {member.name === 'Bryan Benedict Teruel' ? ' group-hover:scale-110' : ''}"
+                    >
                       {!imageErrors.has(member.name) ? (
                         <Image
                           src={`/images/${member.profile}`}
                           alt={member.name}
                           width={112}
                           height={112}
-                          className="w-full h-full object-cover rounded-full"
+                          className={`w-full h-full object-cover rounded-full transition-transform duration-500${
+                            member.name === "Bryan Benedict Teruel"
+                              ? " scale-250"
+                              : ""
+                          }`}
                           onError={() => handleImageError(member.name)}
                         />
                       ) : (
